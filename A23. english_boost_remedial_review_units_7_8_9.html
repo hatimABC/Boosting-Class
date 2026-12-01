@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Boost: Remedial Review (Units 7, 8 & 9)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          cream: '#FDFBF7',
+          navy: '#1B2A4A',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #FDFBF7; color: #1B2A4A; font-family: 'Inter', system-ui, sans-serif; }
+  /* 3D Flip Card */
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade { animation: fadeIn 0.25s ease forwards; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .animate-shake { animation: shake 0.35s ease; }
+  /* Print */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; }
+    main { margin-left: 0 !important; padding: 0 !important; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between shadow-sm no-print">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleDrawer(true)" aria-label="Open menu" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div>
+        <div class="font-extrabold text-base leading-tight text-navy">English Boost</div>
+        <div class="text-xs text-slate-500 font-medium">Units 7, 8 &amp; 9 Review</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+      <span class="text-xs font-extrabold text-amber-800" id="mobileXP">0 XP</span>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden no-print"></div>
+
+  <!-- Left Sidebar (Desktop Fixed + Mobile Slide-Out Drawer) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-stone-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl lg:shadow-none no-print">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md">EB</div>
+        <div>
+          <div class="font-extrabold text-navy leading-tight">English Boost</div>
+          <div class="text-xs text-slate-500 font-medium">Remedial Units 7–9</div>
+        </div>
+      </div>
+      <button onclick="toggleDrawer(false)" class="lg:hidden p-2 rounded-xl hover:bg-stone-100 text-slate-500" aria-label="Close menu">✕</button>
+    </div>
+
+    <!-- XP & Rank Box -->
+    <div class="px-5 py-4 bg-stone-50 border-b border-stone-200">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800" id="rankBadge">🌱 Rising Learner</span>
+        <span class="text-xs font-extrabold text-navy" id="xpText">0 XP</span>
+      </div>
+      <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+        <div id="xpBarFill" class="h-full bg-gradient-to-r from-teal-500 to-indigo-500 transition-all duration-300" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1" id="sidebarNav">
+      <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>🏠</span><span>Dashboard &amp; Plan</span>
+      </button>
+      <button data-tab="learning" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>📖</span><span>Learning Guide</span>
+      </button>
+      <button data-tab="flipcards" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>🃏</span><span>Flip-Cards (38)</span>
+      </button>
+      <button data-tab="mcqs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>✅</span><span>150 MCQs Practice</span>
+      </button>
+      <button data-tab="sentences" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>🧩</span><span>Build Sentences (20)</span>
+      </button>
+      <button data-tab="match" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>🔗</span><span>Match Game (6)</span>
+      </button>
+      <button data-tab="spot" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span class="flex items-center gap-3"><span>🔍</span><span>Spot the Mistake</span></span>
+        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-extrabold">New</span>
+      </button>
+      <button data-tab="clinic" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>⚠️</span><span>Mistake Clinic</span>
+      </button>
+      <button data-tab="test" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left">
+        <span>⏱️</span><span>Final Timed Test</span>
+      </button>
+    </nav>
+
+    <div class="p-3 border-t border-stone-200">
+      <button onclick="confirmResetAll()" class="w-full py-2 px-3 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 transition">
+        ↺ Reset All Progress
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 lg:ml-72 min-w-0">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-20">
+
+      <!-- ==================== 1. DASHBOARD ==================== -->
+      <section id="sec-dashboard" class="tab-sec animate-fade">
+        <div class="rounded-3xl bg-gradient-to-br from-navy via-indigo-900 to-teal-800 text-white p-6 sm:p-8 shadow-lg mb-6">
+          <div class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">Remedial Confidence Builder • Units 7, 8 &amp; 9</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mb-2">You Can Pass This! Step-by-Step Review 🌟</h1>
+          <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Failing once is just the first step to passing! Study one small topic at a time, tap 🔊 to hear clear pronunciation, spot common mistakes, and take the 50-mark timed test when you feel ready.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <button onclick="switchTab('spot')" class="px-4 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-navy font-extrabold text-sm shadow transition">🔍 Try Spot the Mistake</button>
+            <button onclick="switchTab('mcqs')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition">✅ Start 150 MCQs</button>
+          </div>
+        </div>
+
+        <!-- Live Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-6">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-indigo-600" id="statXP">0</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Total XP</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-teal-600" id="statFC">0 / 38</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Flip-Cards Mastered</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-teal-600" id="statMCQ">0 / 150</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">MCQs Done</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-teal-600" id="statSent">0 / 20</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Sentences Built</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-amber-600" id="statSpot">0 / 42</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Mistakes Spotted</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm">
+            <div class="text-2xl font-extrabold text-teal-600" id="statMatch">0 / 6</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Match Rounds</div>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 text-center shadow-sm col-span-2 sm:col-span-1 lg:col-span-2">
+            <div class="text-2xl font-extrabold text-indigo-600" id="statTest">— / 50</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Best Timed Test Score</div>
+          </div>
+        </div>
+
+        <!-- 3-Unit Roadmap -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-6">
+          <h2 class="text-lg font-extrabold text-navy mb-4">🗺️ Your 3-Unit Remedial Roadmap</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-indigo-600 uppercase mb-1">Unit 7</div>
+                <h3 class="font-extrabold text-navy mb-1.5">My Favourites</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">Question words, pronouns (me/him/us/them), this/that, adjectives, and "Can I...?" polite requests.</p>
+              </div>
+              <button onclick="jumpToGuide(7)" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">Study Unit 7 →</button>
+            </div>
+            <div class="rounded-2xl bg-teal-50 border border-teal-100 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-teal-700 uppercase mb-1">Unit 8</div>
+                <h3 class="font-extrabold text-navy mb-1.5">Where I Live</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">Rooms &amp; furniture, There is/are, prepositions (in/on/under/next to), and/but/so/because, directions.</p>
+              </div>
+              <button onclick="jumpToGuide(8)" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition">Study Unit 8 →</button>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-amber-700 uppercase mb-1">Unit 9</div>
+                <h3 class="font-extrabold text-navy mb-1.5">Times Past</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">Saying years, was/were born, 12 irregular past verbs, have/do/go phrases, months &amp; dates.</p>
+              </div>
+              <button onclick="jumpToGuide(9)" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">Study Unit 9 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily 15-Minute Routine -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h2 class="text-lg font-extrabold text-navy mb-1">📅 Daily 15-Minute Study Routine</h2>
+          <p class="text-sm text-slate-500 mb-4">Tick off these small steps each day to build strong exam memory:</p>
+          <div id="dailyChecklist" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. LEARNING GUIDE ==================== -->
+      <section id="sec-learning" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">📖 Friendly Learning Guide</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Simple, zero-jargon explanations. Tap 🔊 to hear the English pronunciation!</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-5" id="guideTabs">
+          <button onclick="showGuideUnit(7)" data-u="7" class="guide-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 7: My Favourites</button>
+          <button onclick="showGuideUnit(8)" data-u="8" class="guide-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 8: Where I Live</button>
+          <button onclick="showGuideUnit(9)" data-u="9" class="guide-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 9: Times Past</button>
+        </div>
+        <div id="guideContent" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== 3. FLIP-CARDS ==================== -->
+      <section id="sec-flipcards" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">🃏 Study Flip-Cards</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Tap a card to flip it. Use ← / → keys to move, or Spacebar to flip.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4" id="fcFilter">
+          <button onclick="filterFC('all')" data-f="all" class="fc-pill px-4 py-2 rounded-full text-sm font-bold border transition">All (38)</button>
+          <button onclick="filterFC(7)" data-f="7" class="fc-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 7</button>
+          <button onclick="filterFC(8)" data-f="8" class="fc-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 8</button>
+          <button onclick="filterFC(9)" data-f="9" class="fc-pill px-4 py-2 rounded-full text-sm font-bold border transition">Unit 9</button>
+        </div>
+
+        <!-- Mastery Progress Bar -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 mb-5 shadow-sm">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span id="fcCounter">Card 1 of 38</span>
+            <span id="fcMasteredText">Mastered: 0 / 38</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+            <div id="fcProgBar" class="h-full bg-teal-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="perspective-1000 max-w-xl mx-auto mb-6">
+          <div id="fcCard" onclick="flipCard()" class="preserve-3d relative w-full min-h-[290px] cursor-pointer select-none">
+            <div class="backface-hidden absolute inset-0 bg-white border-2 border-stone-200 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-md">
+              <span id="fcTag" class="absolute top-4 left-4 text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">Unit 7</span>
+              <div id="fcFront" class="text-xl sm:text-2xl font-extrabold text-navy mb-3"></div>
+              <div class="text-xs font-semibold text-slate-400">Tap card to see the answer</div>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-teal-50 border-2 border-teal-400 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-md">
+              <span id="fcTagBack" class="absolute top-4 left-4 text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">Answer</span>
+              <div id="fcBack" class="text-xl sm:text-2xl font-extrabold text-teal-800 mb-3"></div>
+              <div id="fcExample" class="text-sm sm:text-base font-medium text-navy bg-white px-4 py-2.5 rounded-xl border border-teal-200"></div>
+              <button onclick="event.stopPropagation(); speakFC()" class="mt-4 px-3.5 py-1.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-bold transition">🔊 Listen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button onclick="prevFC()" class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 font-bold text-sm">← Previous</button>
+          <button id="fcKnowBtn" onclick="toggleKnowFC()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm">✓ I Know This!</button>
+          <button onclick="nextFC()" class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 font-bold text-sm">Next →</button>
+          <button onclick="shuffleFC()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">🔀 Shuffle</button>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 150 MCQs ==================== -->
+      <section id="sec-mcqs" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">✅ 150 MCQs Practice</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Immediate friendly feedback on every question. Work in Sets of 10 or Focus Mode!</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="text-sm font-extrabold text-navy">
+            Score: <span id="mcqScore" class="text-teal-600">0</span> Correct • <span id="mcqAttempted">0</span> / 150 Done
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mcqModeBtn" onclick="toggleMCQMode()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition">🎯 Focus Mode: OFF</button>
+            <button onclick="confirmResetMCQ()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">↺ Retry All</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4" id="mcqFilter">
+          <button onclick="setMCQFilter('all')" data-f="all" class="mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">All (150)</button>
+          <button onclick="setMCQFilter(7)" data-f="7" class="mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 7 (50)</button>
+          <button onclick="setMCQFilter(8)" data-f="8" class="mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 8 (50)</button>
+          <button onclick="setMCQFilter(9)" data-f="9" class="mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 9 (50)</button>
+          <button onclick="setMCQFilter('todo')" data-f="todo" class="mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Review Mistakes</button>
+        </div>
+        <div id="mcqSetBar" class="flex flex-wrap gap-1.5 mb-4"></div>
+        <div id="mcqList" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== 5. BUILD SENTENCES (20) ==================== -->
+      <section id="sec-sentences" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">🧩 Build Sentences (20 Sentences)</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Tap the word tiles in order to build the sentence. Tap a placed word to remove it.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4" id="sentFilter">
+          <button onclick="filterSentences('all')" data-f="all" class="sent-pill px-3.5 py-1.5 rounded-full text-sm font-bold border transition">All (20)</button>
+          <button onclick="filterSentences(7)" data-f="7" class="sent-pill px-3.5 py-1.5 rounded-full text-sm font-bold border transition">Unit 7</button>
+          <button onclick="filterSentences(8)" data-f="8" class="sent-pill px-3.5 py-1.5 rounded-full text-sm font-bold border transition">Unit 8</button>
+          <button onclick="filterSentences(9)" data-f="9" class="sent-pill px-3.5 py-1.5 rounded-full text-sm font-bold border transition">Unit 9</button>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span id="sentUnitBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">Unit 7</span>
+            <span id="sentProgress" class="text-sm font-extrabold text-navy">Sentence 1 / 20 • Solved: 0</span>
+          </div>
+          <div id="sentAnswerZone" class="min-h-[72px] p-3.5 rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 flex flex-wrap gap-2 items-center mb-4"></div>
+          <div id="sentWordBank" class="flex flex-wrap gap-2 mb-5"></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="checkSentence()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm">✓ Check Answer</button>
+            <button onclick="hintSentence()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">💡 Hint</button>
+            <button onclick="clearSentence()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold text-sm">↺ Clear</button>
+            <button onclick="revealSentence()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm">👁️ Reveal</button>
+            <button id="sentListenBtn" onclick="speakCurrentSentence()" class="hidden px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-sm">🔊 Listen</button>
+          </div>
+          <div id="sentFeedback" class="mt-4"></div>
+          <div class="flex justify-between items-center mt-6 pt-4 border-t border-stone-200">
+            <button onclick="prevSentence()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold text-sm">← Previous</button>
+            <button onclick="nextSentence()" class="px-4 py-2 rounded-xl bg-navy hover:bg-indigo-900 text-white font-bold text-sm">Next Sentence →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. MATCH GAME (6 ROUNDS) ==================== -->
+      <section id="sec-match" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">🔗 Match Game (6 Rounds × 5 Pairs)</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Tap one item on the left, then tap its matching partner on the right.</p>
+        </div>
+        <div id="matchRoundPills" class="flex flex-wrap gap-2 mb-5"></div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 id="matchTitle" class="text-base sm:text-lg font-extrabold text-navy">Round 1</h2>
+            <div id="matchStats" class="text-xs sm:text-sm font-bold text-slate-500">Matched: 0 / 5 • Attempts: 0</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:gap-5">
+            <div id="matchLeft" class="space-y-2.5"></div>
+            <div id="matchRight" class="space-y-2.5"></div>
+          </div>
+          <div id="matchDoneBanner" class="hidden mt-5 p-4 rounded-2xl bg-teal-50 border border-teal-200 text-center">
+            <div class="text-teal-800 font-extrabold text-base mb-2">🎉 Round Complete! Awesome work!</div>
+            <div class="flex justify-center gap-2.5">
+              <button onclick="initMatchRound(currentMatchRound)" class="px-4 py-2 rounded-xl bg-white border border-teal-300 text-teal-800 font-bold text-xs">↺ Replay Round</button>
+              <button id="nextMatchBtn" onclick="nextMatchRound()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs">Next Round →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. NEW: SPOT THE MISTAKE ==================== -->
+      <section id="sec-spot" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold mb-2">🔍 Interactive Reading &amp; Error Trainer</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">Spot the Mistake</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Read carefully, tap the wrong word, and fix it! Great practice for catching tricky exam errors.</p>
+        </div>
+
+        <!-- Sub-tabs: Sentence Detective vs Short Text Detective -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button id="spotSubA" onclick="switchSpotTab('sentences')" class="px-4 py-2.5 rounded-xl font-extrabold text-sm transition bg-navy text-white shadow-sm">
+            🔎 Tab A: Sentence Detective (30)
+          </button>
+          <button id="spotSubB" onclick="switchSpotTab('texts')" class="px-4 py-2.5 rounded-xl font-extrabold text-sm transition bg-white border border-stone-300 text-navy hover:bg-stone-100">
+            📄 Tab B: Short Text Detective (3 Texts)
+          </button>
+        </div>
+
+        <!-- TAB A: SENTENCE DETECTIVE (30) -->
+        <div id="spotPanelSentences">
+          <div class="flex flex-wrap gap-2 mb-4" id="spotUnitFilter">
+            <button onclick="filterSpot('all')" data-f="all" class="spot-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">All (30)</button>
+            <button onclick="filterSpot(7)" data-f="7" class="spot-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 7 (10)</button>
+            <button onclick="filterSpot(8)" data-f="8" class="spot-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 8 (10)</button>
+            <button onclick="filterSpot(9)" data-f="9" class="spot-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition">Unit 9 (10)</button>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 mb-4 shadow-sm">
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+              <span id="spotCounter">Sentence 1 of 30</span>
+              <span id="spotSolvedText" class="text-teal-700">Solved: 0 / 30</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+              <div id="spotProgBar" class="h-full bg-teal-500 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span id="spotUnitBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">Unit 7</span>
+              <span id="spotStepLabel" class="text-xs font-extrabold text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Step 1: Tap the mistake!</span>
+            </div>
+
+            <!-- Clickable Sentence Chips -->
+            <div id="spotSentenceChips" class="flex flex-wrap items-center gap-1.5 sm:gap-2 p-4 sm:p-5 rounded-2xl bg-stone-50 border border-stone-200 text-lg sm:text-xl font-bold text-navy leading-relaxed mb-4"></div>
+
+            <!-- Step 2: Fix It Choices -->
+            <div id="spotFixBox" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-4">
+              <div class="text-sm font-extrabold text-amber-900 mb-2.5">🔧 Step 2: You found the mistake! Now choose the correct fix:</div>
+              <div id="spotFixChoices" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <!-- Feedback / Nudge / Celebration -->
+            <div id="spotFeedback" class="mb-4"></div>
+
+            <!-- Helper Buttons -->
+            <div class="flex flex-wrap gap-2">
+              <button id="spotHintBtn" onclick="showSpotHint()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition">💡 Hint</button>
+              <button id="spotRevealBtn" onclick="revealSpotAnswer()" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm transition">👁️ Reveal Answer</button>
+              <button id="spotListenBtn" onclick="speakSpotCorrect()" class="hidden px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition">🔊 Read Correct Sentence</button>
+            </div>
+
+            <!-- Prev / Next -->
+            <div class="flex justify-between items-center mt-6 pt-4 border-t border-stone-200">
+              <button onclick="prevSpot()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold text-sm">← Previous</button>
+              <button onclick="nextSpot()" class="px-4 py-2 rounded-xl bg-navy hover:bg-indigo-900 text-white font-bold text-sm">Next Sentence →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: SHORT TEXT DETECTIVE (3 MINI-PARAGRAPHS) -->
+        <div id="spotPanelTexts" class="hidden">
+          <div class="flex flex-wrap gap-2 mb-4" id="textDetectiveTabs">
+            <button onclick="selectTextDetective(0)" data-t="0" class="td-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition">Text 1: Sam's Email (Unit 7)</button>
+            <button onclick="selectTextDetective(1)" data-t="1" class="td-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition">Text 2: Robert's Room (Unit 8)</button>
+            <button onclick="selectTextDetective(2)" data-t="2" class="td-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition">Text 3: Yesterday's Story (Unit 9)</button>
+          </div>
+          <div id="textDetectiveContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. MISTAKE CLINIC & CHEAT SHEET ==================== -->
+      <section id="sec-clinic" class="tab-sec hidden animate-fade">
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">⚠️ Mistake Clinic &amp; Cheat Sheet</h1>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">Avoid these top 12 beginner exam traps and print your pocket survival sheet!</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-6">
+          <h2 class="text-lg font-extrabold text-navy mb-4">🚫 Top 12 Beginner Exam Traps</h2>
+          <div id="trapsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-lg font-extrabold text-navy">📋 Pocket Survival Cheat Sheet</h2>
+            <button onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-navy hover:bg-indigo-900 text-white font-bold text-xs sm:text-sm">🖨️ Print Study Sheet</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h3 class="font-extrabold text-indigo-700 mb-1.5">1. Pronouns (Unit 7)</h3>
+              <p class="leading-relaxed"><b>I → me → my</b> | <b>you → you → your</b><br><b>he → him → his</b> | <b>she → her → her</b><br><b>it → it → its</b> | <b>we → us → our</b><br><b>they → them → their</b></p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h3 class="font-extrabold text-teal-700 mb-1.5">2. There is / There are (Unit 8)</h3>
+              <p class="leading-relaxed"><b>1 thing:</b> There's a... / There isn't a... / Is there a...?<br><b>2+ things:</b> There are... / There aren't <b>any</b>... / Are there <b>any</b>...?</p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h3 class="font-extrabold text-amber-700 mb-1.5">3. 12 Irregular Past Verbs (Unit 9)</h3>
+              <p class="leading-relaxed">be→<b>was/were</b>, buy→<b>bought</b>, come→<b>came</b>, do→<b>did</b>, find→<b>found</b>, give→<b>gave</b>, go→<b>went</b>, have→<b>had</b>, make→<b>made</b>, say→<b>said</b>, see→<b>saw</b>, take→<b>took</b></p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h3 class="font-extrabold text-indigo-700 mb-1.5">4. Prepositions of Time &amp; Place</h3>
+              <p class="leading-relaxed"><b>Time:</b> <b>in</b> May / 1996 • <b>on</b> Monday / 3rd March • <b>at</b> 2 o'clock<br><b>Place:</b> <b>in</b> drawer • <b>on</b> desk • <b>under</b> bed • <b>next to</b> lamp</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. FINAL TIMED TEST ==================== -->
+      <section id="sec-test" class="tab-sec hidden animate-fade">
+        <div id="testIntro" class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 text-center shadow-sm">
+          <div class="text-5xl mb-3">⏱️</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mb-2">Final Timed Test (60 Minutes • 50 Marks)</h1>
+          <p class="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mb-6">
+            Strict exam mode: <b>No immediate feedback</b> during the test. You must answer <b>all 50 questions</b> before clicking "Finish &amp; See Results" (unless time runs out). Pass mark: <b>30 / 50 (60%)</b>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-left max-w-2xl mx-auto mb-7 text-sm">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><b>Part 1: MCQs</b><br><span class="text-slate-500">15 questions (15 marks)</span></div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><b>Part 2: Fill in the Gaps</b><br><span class="text-slate-500">10 questions (10 marks)</span></div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><b>Part 3: Match</b><br><span class="text-slate-500">2 sets × 5 pairs (10 marks)</span></div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><b>Part 4: Form Sentences</b><br><span class="text-slate-500">5 sentences (5 marks)</span></div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><b>Part 5: True or False</b><br><span class="text-slate-500">Reading + 10 items (10 marks)</span></div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><b>Time Limit</b><br><span class="text-amber-800 font-bold">60:00 minutes</span></div>
+          </div>
+          <button onclick="startTimedTest()" class="px-7 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base shadow-md transition">🚀 Start Final Test</button>
+        </div>
+
+        <div id="testActive" class="hidden">
+          <div class="sticky top-14 lg:top-2 z-30 bg-navy text-white rounded-2xl p-3.5 sm:px-5 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+            <div class="flex items-center gap-3">
+              <span id="testTimer" class="text-lg font-extrabold tabular-nums px-3 py-1 rounded-full bg-white/15">60:00</span>
+              <span id="testAnsweredCount" class="text-xs sm:text-sm font-bold text-indigo-100">Answered: 0 / 50</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="scrollToPart('tp1')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">P1</button>
+              <button onclick="scrollToPart('tp2')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">P2</button>
+              <button onclick="scrollToPart('tp3')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">P3</button>
+              <button onclick="scrollToPart('tp4')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">P4</button>
+              <button onclick="scrollToPart('tp5')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">P5</button>
+              <button onclick="requestSubmitTest()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">Finish</button>
+            </div>
+          </div>
+          <div id="testWarningBanner" class="hidden mb-4 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-bold"></div>
+          <div id="testBody" class="space-y-6"></div>
+          <div class="text-center mt-8">
+            <button onclick="requestSubmitTest()" class="px-8 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base shadow-md">✅ Finish &amp; See Results</button>
+          </div>
+        </div>
+
+        <div id="testResults" class="hidden space-y-5"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Custom Modal (No alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 bg-slate-900/55 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-navy mb-2">Confirm</h3>
+      <p id="modalMsg" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold text-sm">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-navy hover:bg-indigo-900 text-white font-bold text-sm">OK</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ======================== STATE & STORAGE ========================
+const STORE_KEY = 'english_boost_remedial_v2';
+const DEFAULT_STATE = () => ({
+  fcMastered: [],
+  mcqAnswers: {},
+  sentSolved: [],
+  matchCleared: [],
+  spotSolved: [],        // indices 0..29 of Sentence Detective
+  textFound: { 0:[], 1:[], 2:[] }, // found mistake indices per paragraph
+  bestTestScore: null,
+  dailyChecks: [false, false, false, false]
+});
+let state = DEFAULT_STATE();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(DEFAULT_STATE(), parsed);
+      if (!state.textFound) state.textFound = { 0:[], 1:[], 2:[] };
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateDashboardStats();
+}
+function confirmResetAll() {
+  openModal('Reset All Progress?', 'This will clear all your XP, mastered flip-cards, MCQs, sentences, spotted mistakes, and test high score.', 'Yes, Reset Everything', () => {
+    state = DEFAULT_STATE();
+    saveState();
+    renderDailyChecklist();
+    renderFC();
+    renderMCQs();
+    initSentence(0);
+    initMatchRound(0);
+    renderSpotSentence();
+    renderTextDetective();
+  });
+}
+
+// ======================== SPEECH SYNTHESIS ========================
+function speakText(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+// ======================== MODAL & DRAWER ========================
+let modalCb = null;
+function openModal(title, msg, confirmLabel, cb) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  document.getElementById('modalConfirmBtn').textContent = confirmLabel || 'OK';
+  modalCb = cb;
+  const m = document.getElementById('customModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeModal() {
+  const m = document.getElementById('customModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+  modalCb = null;
+}
+document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+  const cb = modalCb; closeModal(); if (cb) cb();
+});
+
+function toggleDrawer(open) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('drawerBackdrop');
+  if (open) {
+    sb.classList.remove('-translate-x-full');
+    bd.classList.remove('hidden');
+  } else {
+    sb.classList.add('-translate-x-full');
+    bd.classList.add('hidden');
+  }
+}
+
+// ======================== NAVIGATION ========================
+function switchTab(tabId) {
+  document.querySelectorAll('#sidebarNav .nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tabId;
+    btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-left ' +
+      (active ? 'bg-navy text-white shadow-sm' : 'text-slate-700 hover:bg-stone-100');
+  });
+  document.querySelectorAll('.tab-sec').forEach(s => s.classList.add('hidden'));
+  const target = document.getElementById('sec-' + tabId);
+  if (target) target.classList.remove('hidden');
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('#sidebarNav .nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+function jumpToGuide(unit) {
+  switchTab('learning');
+  showGuideUnit(unit);
+}
+
+// ======================== 1. DASHBOARD ========================
+const DAILY_TASKS = [
+  "Read 1 topic in the Learning Guide & tap 🔊 to listen (3 mins)",
+  "Review 10 Flip-Cards and mark the ones you know (3 mins)",
+  "Answer 1 set of 10 MCQs with immediate feedback (5 mins)",
+  "Spot 5 mistakes in Spot the Mistake or play 1 Match round (4 mins)"
+];
+function renderDailyChecklist() {
+  document.getElementById('dailyChecklist').innerHTML = DAILY_TASKS.map((t, i) => `
+    <label class="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer hover:bg-stone-100 transition">
+      <input type="checkbox" ${state.dailyChecks[i] ? 'checked' : ''} onchange="toggleDaily(${i})" class="w-5 h-5 accent-teal-600 rounded cursor-pointer">
+      <span class="text-sm font-semibold ${state.dailyChecks[i] ? 'line-through text-slate-400' : 'text-navy'}">${t}</span>
+    </label>
+  `).join('');
+}
+function toggleDaily(i) { state.dailyChecks[i] = !state.dailyChecks[i]; saveState(); renderDailyChecklist(); }
+
+function updateDashboardStats() {
+  const fcN = state.fcMastered.length;
+  const mcqN = Object.keys(state.mcqAnswers).length;
+  const sentN = state.sentSolved.length;
+  const matchN = state.matchCleared.length;
+  const textFoundTotal = (state.textFound[0]?.length||0) + (state.textFound[1]?.length||0) + (state.textFound[2]?.length||0);
+  const spotN = state.spotSolved.length + textFoundTotal;
+
+  const xp = fcN * 5 + mcqN * 2 + sentN * 10 + matchN * 20 + spotN * 8 + (state.bestTestScore ? state.bestTestScore * 4 : 0);
+  const pct = Math.min(100, Math.round((xp / 1200) * 100));
+
+  document.getElementById('statXP').textContent = xp;
+  document.getElementById('statFC').textContent = `${fcN} / ${FLIPCARDS.length}`;
+  document.getElementById('statMCQ').textContent = `${mcqN} / 150`;
+  document.getElementById('statSent').textContent = `${sentN} / 20`;
+  document.getElementById('statSpot').textContent = `${spotN} / 42`;
+  document.getElementById('statMatch').textContent = `${matchN} / 6`;
+  document.getElementById('statTest').textContent = state.bestTestScore !== null ? `${state.bestTestScore} / 50` : '— / 50';
+
+  document.getElementById('xpText').textContent = `${xp} XP`;
+  document.getElementById('mobileXP').textContent = `${xp} XP`;
+  document.getElementById('xpBarFill').style.width = pct + '%';
+
+  let badge = '🌱 Rising Learner';
+  if (xp >= 800) badge = '🏆 Exam Champion';
+  else if (xp >= 450) badge = '⭐ Confident Star';
+  else if (xp >= 180) badge = '🚀 Fast Improver';
+  document.getElementById('rankBadge').textContent = badge;
+}
+
+// ======================== 2. LEARNING GUIDE ========================
+function exRow(text) {
+  const safe = text.replace(/'/g, "\\'");
+  return `<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium">
+    <span>${text}</span>
+    <button onclick="speakText('${safe}')" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-bold">🔊</button>
+  </div>`;
+}
+const GUIDE_HTML = {
+  7: `
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-3">1. Question Words (Asking for Information)</h2>
+      <div class="overflow-x-auto mb-3"><table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-stone-100 text-left"><th class="p-2.5 border border-stone-200">Word</th><th class="p-2.5 border border-stone-200">Asks about...</th><th class="p-2.5 border border-stone-200">Example</th></tr></thead>
+        <tbody>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">Where</td><td class="p-2.5 border border-stone-200">Place</td><td class="p-2.5 border border-stone-200">Where do you live? — In Spain.</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">Who</td><td class="p-2.5 border border-stone-200">Person</td><td class="p-2.5 border border-stone-200">Who is your best friend? — Javier.</td></tr>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">What</td><td class="p-2.5 border border-stone-200">Thing / Job</td><td class="p-2.5 border border-stone-200">What's your favourite food? — Pizza.</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">When</td><td class="p-2.5 border border-stone-200">Time / Day</td><td class="p-2.5 border border-stone-200">When are you in Germany? — Next October.</td></tr>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">Why</td><td class="p-2.5 border border-stone-200">Reason (Because)</td><td class="p-2.5 border border-stone-200">Why do you like Spain? — Because it's sunny.</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">How old</td><td class="p-2.5 border border-stone-200">Age</td><td class="p-2.5 border border-stone-200">How old are they? — Six and four.</td></tr>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">How many</td><td class="p-2.5 border border-stone-200">Number</td><td class="p-2.5 border border-stone-200">How many languages do you speak? — Three.</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">How much</td><td class="p-2.5 border border-stone-200">Price / Money</td><td class="p-2.5 border border-stone-200">How much is this coat? — £150.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="space-y-2">${exRow("Where do you live in Spain? I live near Barcelona.")}${exRow("How much does a cup of coffee cost? About two pounds.")}</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">2. Pronouns: Subject, Object &amp; Possessive</h2>
+      <div class="p-3 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-sm mb-3"><b>Easy Formula:</b> <b>Subject</b> (before verb) + <b>Verb</b> + <b>Object</b> (after verb). Example: <b>She</b> loves <b>him</b>. Our teacher gives <b>us</b> homework.</div>
+      <div class="overflow-x-auto mb-3"><table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-stone-100 text-left"><th class="p-2.5 border border-stone-200">Subject</th><th class="p-2.5 border border-stone-200">Object (after verb)</th><th class="p-2.5 border border-stone-200">Possessive (before noun)</th></tr></thead>
+        <tbody>
+          <tr><td class="p-2 border border-stone-200">I</td><td class="p-2 border border-stone-200 font-bold text-teal-700">me</td><td class="p-2 border border-stone-200">my</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">you</td><td class="p-2 border border-stone-200 font-bold text-teal-700">you</td><td class="p-2 border border-stone-200">your</td></tr>
+          <tr><td class="p-2 border border-stone-200">he</td><td class="p-2 border border-stone-200 font-bold text-teal-700">him</td><td class="p-2 border border-stone-200">his</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">she</td><td class="p-2 border border-stone-200 font-bold text-teal-700">her</td><td class="p-2 border border-stone-200">her</td></tr>
+          <tr><td class="p-2 border border-stone-200">it</td><td class="p-2 border border-stone-200 font-bold text-teal-700">it</td><td class="p-2 border border-stone-200">its</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">we</td><td class="p-2 border border-stone-200 font-bold text-teal-700">us</td><td class="p-2 border border-stone-200">our</td></tr>
+          <tr><td class="p-2 border border-stone-200">they</td><td class="p-2 border border-stone-200 font-bold text-teal-700">them</td><td class="p-2 border border-stone-200">their</td></tr>
+        </tbody>
+      </table></div>
+      <div class="space-y-2">${exRow("I don't drink milk. I don't like it.")}${exRow("Our teacher gives us a lot of homework.")}</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">3. This vs. That &amp; Adjectives</h2>
+      <p class="text-sm text-slate-600 mb-3">Use <b>this</b> for 1 thing <b>near you</b> (in your hand). Use <b>that</b> for 1 thing <b>far away</b> (pointing).<br>Opposites: <b>big/small</b> • <b>expensive/cheap</b> • <b>new/old</b> • <b>hot/cold</b> • <b>right/wrong</b> • <b>black/white</b> • <b>delicious/awful</b> • <b>happy/miserable</b>.</p>
+      <div class="space-y-2">${exRow("This is my favourite photo. Who is that over there?")}</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">4. Everyday English: "Can I...?"</h2>
+      <div class="space-y-2">
+        ${exRow("At a railway station: Can I have two return tickets to Oxford, please?")}
+        ${exRow("In a clothes shop: Can I try on this jumper, please?")}
+        ${exRow("In a post office: Can I post this parcel, please?")}
+        ${exRow("In a chemist's: Can I have some aspirin, please?")}
+      </div>
+    </div>
+  `,
+  8: `
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-3">1. Rooms &amp; Furniture</h2>
+      <div class="overflow-x-auto"><table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-stone-100 text-left"><th class="p-2.5 border border-stone-200">Room</th><th class="p-2.5 border border-stone-200">What we do &amp; Furniture</th></tr></thead>
+        <tbody>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">Living room</td><td class="p-2.5 border border-stone-200">Relax &amp; watch TV — sofa, armchair, TV, lamp, posters</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">Bedroom</td><td class="p-2.5 border border-stone-200">Sleep — bed, desk, laptop, lamp</td></tr>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">Kitchen</td><td class="p-2.5 border border-stone-200">Cook — fridge (keeps milk cold), cooker (cooks lunch)</td></tr>
+          <tr class="bg-stone-50"><td class="p-2.5 border border-stone-200 font-bold">Bathroom</td><td class="p-2.5 border border-stone-200">Have a shower — shower, toilet</td></tr>
+          <tr><td class="p-2.5 border border-stone-200 font-bold">Dining room</td><td class="p-2.5 border border-stone-200">Eat meals — table, chairs</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">2. There is / There are</h2>
+      <div class="p-3 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-sm mb-3"><b>Rule:</b> <b>There's (There is)</b> = 1 thing. <b>There are</b> = 2+ things. Use <b>any</b> in plural negatives and questions!</div>
+      <div class="overflow-x-auto mb-3"><table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-stone-100 text-left"><th class="p-2 border border-stone-200">Form</th><th class="p-2 border border-stone-200">Singular (1)</th><th class="p-2 border border-stone-200">Plural (2+)</th></tr></thead>
+        <tbody>
+          <tr><td class="p-2 border border-stone-200 font-bold">Positive</td><td class="p-2 border border-stone-200">There's a sofa.</td><td class="p-2 border border-stone-200">There are two armchairs.</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200 font-bold">Negative</td><td class="p-2 border border-stone-200">There isn't a computer.</td><td class="p-2 border border-stone-200">There aren't <b>any</b> posters.</td></tr>
+          <tr><td class="p-2 border border-stone-200 font-bold">Question</td><td class="p-2 border border-stone-200">Is there a TV?</td><td class="p-2 border border-stone-200">Are there <b>any</b> posters?</td></tr>
+        </tbody>
+      </table></div>
+      <div class="space-y-2">${exRow("Is there a sofa in the living room? Yes, there is.")}${exRow("There aren't any eggs in the fridge.")}</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-3">3. Prepositions of Place</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3 text-center text-sm">
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-col items-center">
+          <svg width="64" height="50" viewBox="0 0 70 54"><rect x="10" y="14" width="50" height="34" rx="6" fill="#EBF4FF" stroke="#4F46E5" stroke-width="2"/><circle cx="35" cy="31" r="10" fill="#0D9488"/></svg>
+          <b class="mt-1">IN</b><span class="text-xs text-slate-500">in the drawer</span>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-col items-center">
+          <svg width="64" height="50" viewBox="0 0 70 54"><rect x="10" y="28" width="50" height="20" rx="4" fill="#EBF4FF" stroke="#4F46E5" stroke-width="2"/><circle cx="35" cy="18" r="10" fill="#0D9488"/></svg>
+          <b class="mt-1">ON</b><span class="text-xs text-slate-500">on the desk</span>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-col items-center">
+          <svg width="64" height="50" viewBox="0 0 70 54"><rect x="10" y="8" width="50" height="16" rx="4" fill="#EBF4FF" stroke="#4F46E5" stroke-width="2"/><circle cx="35" cy="36" r="10" fill="#0D9488"/></svg>
+          <b class="mt-1">UNDER</b><span class="text-xs text-slate-500">under the bed</span>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 flex flex-col items-center">
+          <svg width="64" height="50" viewBox="0 0 70 54"><rect x="8" y="16" width="28" height="28" rx="4" fill="#EBF4FF" stroke="#4F46E5" stroke-width="2"/><circle cx="52" cy="30" r="10" fill="#0D9488"/></svg>
+          <b class="mt-1">NEXT TO</b><span class="text-xs text-slate-500">next to the lamp</span>
+        </div>
+      </div>
+      ${exRow("His car keys are in the drawer. The lamp is next to the bed.")}
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">4. Linking Words &amp; Directions</h2>
+      <p class="text-sm text-slate-600 mb-3"><b>and</b> (adds) • <b>but</b> (contrast) • <b>so</b> (result) • <b>because</b> (reason).</p>
+      <div class="space-y-2">
+        ${exRow("I start work at five, so I go to bed early.")}
+        ${exRow("Excuse me! How do I get to the railway station? Go straight on, then turn left.")}
+      </div>
+    </div>
+  `,
+  9: `
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">1. Saying Years &amp; was/were born</h2>
+      <div class="p-3 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-sm mb-3"><b>Rule:</b> <b>I / he / she / it</b> → <b>was / wasn't</b>. &nbsp;|&nbsp; <b>you / we / they</b> → <b>were / weren't</b>.</div>
+      <div class="space-y-2">
+        ${exRow("1840 (eighteen forty) • 1996 (nineteen ninety-six) • 2005 (two thousand and five) • 2017 (twenty seventeen)")}
+        ${exRow("When were you born? I was born in 1996.")}
+        ${exRow("My parents weren't born in the United States.")}
+      </div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-3">2. 12 Irregular Past Simple Verbs</h2>
+      <div class="overflow-x-auto mb-3"><table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-stone-100 text-left"><th class="p-2 border border-stone-200">Present</th><th class="p-2 border border-stone-200">Past</th><th class="p-2 border border-stone-200">Present</th><th class="p-2 border border-stone-200">Past</th></tr></thead>
+        <tbody>
+          <tr><td class="p-2 border border-stone-200">be</td><td class="p-2 border border-stone-200 font-bold text-teal-700">was / were</td><td class="p-2 border border-stone-200">go</td><td class="p-2 border border-stone-200 font-bold text-teal-700">went</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">buy</td><td class="p-2 border border-stone-200 font-bold text-teal-700">bought</td><td class="p-2 border border-stone-200">have</td><td class="p-2 border border-stone-200 font-bold text-teal-700">had</td></tr>
+          <tr><td class="p-2 border border-stone-200">come</td><td class="p-2 border border-stone-200 font-bold text-teal-700">came</td><td class="p-2 border border-stone-200">make</td><td class="p-2 border border-stone-200 font-bold text-teal-700">made</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">do</td><td class="p-2 border border-stone-200 font-bold text-teal-700">did</td><td class="p-2 border border-stone-200">say</td><td class="p-2 border border-stone-200 font-bold text-teal-700">said</td></tr>
+          <tr><td class="p-2 border border-stone-200">find</td><td class="p-2 border border-stone-200 font-bold text-teal-700">found</td><td class="p-2 border border-stone-200">see</td><td class="p-2 border border-stone-200 font-bold text-teal-700">saw</td></tr>
+          <tr class="bg-stone-50"><td class="p-2 border border-stone-200">give</td><td class="p-2 border border-stone-200 font-bold text-teal-700">gave</td><td class="p-2 border border-stone-200">take</td><td class="p-2 border border-stone-200 font-bold text-teal-700">took</td></tr>
+        </tbody>
+      </table></div>
+      ${exRow("They found an old vase and bought it for 200 Riyals.")}
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg font-extrabold text-navy mb-2">3. Collocations (have / do / go) &amp; Months/Dates</h2>
+      <p class="text-sm text-slate-600 mb-3">
+        <b>have (had):</b> lunch, breakfast, a shower, a good time<br>
+        <b>do (did):</b> my homework, the housework, some exercise<br>
+        <b>go (went):</b> shopping, for a walk, on holiday, home, to work<br>
+        <b>Dates:</b> <b>in</b> September / <b>in</b> 1996 • <b>on</b> the third of March • <b>at</b> two o'clock.
+      </p>
+      ${exRow("I was born in 1996 on the third of March at two o'clock.")}
+    </div>
+  `
+};
+function showGuideUnit(u) {
+  document.querySelectorAll('#guideTabs .guide-pill').forEach(p => {
+    const active = Number(p.dataset.u) === u;
+    p.className = 'guide-pill px-4 py-2 rounded-full text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  document.getElementById('guideContent').innerHTML = GUIDE_HTML[u];
+}
+
+// ======================== 3. FLIP-CARDS (38) ========================
+const FLIPCARDS = [
+  {id:1, u:7, f:"Where...?", b:"Asks about a PLACE", e:"Where do you live? — In Spain."},
+  {id:2, u:7, f:"Who...?", b:"Asks about a PERSON", e:"Who is your best friend? — Javier."},
+  {id:3, u:7, f:"When...?", b:"Asks about a TIME / DAY", e:"When are you in Germany? — Next October."},
+  {id:4, u:7, f:"Why...?", b:"Asks for a REASON (Because...)", e:"Why do you like Spain? — Because it's sunny."},
+  {id:5, u:7, f:"How much...?", b:"Asks about PRICE / MONEY", e:"How much is this coat? — £150."},
+  {id:6, u:7, f:"How many...?", b:"Asks about a NUMBER", e:"How many languages do you speak? — Three."},
+  {id:7, u:7, f:"Object pronoun of 'I'", b:"me", e:"John, can you help me?"},
+  {id:8, u:7, f:"Object pronoun of 'he'", b:"him", e:"I like Mike. Let's invite him."},
+  {id:9, u:7, f:"Object pronoun of 'we'", b:"us", e:"Our teacher gives us a lot of homework."},
+  {id:10, u:7, f:"Object pronoun of 'they'", b:"them", e:"We love our children. We love them all!"},
+  {id:11, u:7, f:"this vs. that", b:"this = near / that = far", e:"This photo (here) vs. That coat (over there)."},
+  {id:12, u:7, f:"Opposite of 'expensive'", b:"cheap", e:"This hotel is cheap, not expensive."},
+  {id:13, u:7, f:"Opposite of 'happy'", b:"miserable", e:"Annie is happy, but Mike is miserable."},
+  {id:14, u:7, f:"At a chemist's, you...", b:"buy some aspirin / medicine", e:"Can I have a packet of aspirin, please?"},
+  {id:15, u:7, f:"In a clothes shop, you...", b:"try on a jumper / T-shirt", e:"Can I try on this jumper, please?"},
+  {id:16, u:7, f:"In a post office, you...", b:"post a parcel / buy stamps", e:"Can I post this parcel, please?"},
+  {id:17, u:8, f:"Where do we keep milk?", b:"In the fridge (kitchen)", e:"There isn't any milk in the fridge."},
+  {id:18, u:8, f:"Where do we cook food?", b:"On/in the cooker (kitchen)", e:"We cook lunch in the kitchen."},
+  {id:19, u:8, f:"Where do we relax & watch TV?", b:"In the living room (on the sofa)", e:"There's a sofa in the living room."},
+  {id:20, u:8, f:"There is vs. There are", b:"There is = 1 | There are = 2+", e:"There's a bed. There are two lamps."},
+  {id:21, u:8, f:"Plural Negative: There ___ any posters.", b:"aren't (There aren't any posters.)", e:"There aren't any eggs in the fridge."},
+  {id:22, u:8, f:"Preposition: inside a drawer", b:"in", e:"My car keys are in the drawer."},
+  {id:23, u:8, f:"Preposition: beside the bed", b:"next to", e:"The lamp is next to the bed."},
+  {id:24, u:8, f:"Linking word: REASON", b:"because", e:"I like my job because it's interesting."},
+  {id:25, u:8, f:"Linking word: RESULT", b:"so", e:"I start work at 5.00, so I go to bed early."},
+  {id:26, u:8, f:"Linking word: CONTRAST", b:"but", e:"I like this city, but I don't like the weather."},
+  {id:27, u:8, f:"Asking for directions", b:"How do I get to...?", e:"Excuse me! How do I get to the station?"},
+  {id:28, u:9, f:"How do we say '1996'?", b:"nineteen ninety-six", e:"Magalie was born in nineteen ninety-six."},
+  {id:29, u:9, f:"How do we say '2005'?", b:"two thousand and five", e:"Two thousand and five."},
+  {id:30, u:9, f:"Past of 'am / is'", b:"was (negative: wasn't)", e:"She was a writer. He wasn't at home."},
+  {id:31, u:9, f:"Past of 'are'", b:"were (negative: weren't)", e:"When were you born? They weren't happy."},
+  {id:32, u:9, f:"Past of 'buy'", b:"bought", e:"They bought the vase for SR 200."},
+  {id:33, u:9, f:"Past of 'go'", b:"went", e:"Yesterday I went to work by bus."},
+  {id:34, u:9, f:"Past of 'see'", b:"saw", e:"I saw a lot of computers in London."},
+  {id:35, u:9, f:"Past of 'take' & 'give'", b:"took / gave", e:"They took the vase to Riyadh. He gave them SR 1m."},
+  {id:36, u:9, f:"Past of 'find' & 'say'", b:"found / said", e:"They found a vase. He said it was worth a lot."},
+  {id:37, u:9, f:"have / do / go + ?", b:"have lunch | do homework | go shopping", e:"Yesterday I had lunch and did my homework."},
+  {id:38, u:9, f:"Date prepositions: IN / ON / AT", b:"in May | on 3rd March | at 2 o'clock", e:"I was born in 1996 on the 3rd of March."}
+];
+let fcList = [...FLIPCARDS], fcIdx = 0;
+
+function filterFC(unit) {
+  document.querySelectorAll('#fcFilter .fc-pill').forEach(p => {
+    const active = String(p.dataset.f) === String(unit);
+    p.className = 'fc-pill px-4 py-2 rounded-full text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  fcList = unit === 'all' ? [...FLIPCARDS] : FLIPCARDS.filter(c => c.u === unit);
+  fcIdx = 0;
+  renderFC();
+}
+function renderFC() {
+  const c = fcList[fcIdx];
+  document.getElementById('fcCard').classList.remove('rotate-y-180');
+  document.getElementById('fcTag').textContent = 'Unit ' + c.u;
+  document.getElementById('fcTagBack').textContent = 'Unit ' + c.u + ' • Answer';
+  document.getElementById('fcFront').textContent = c.f;
+  document.getElementById('fcBack').textContent = c.b;
+  document.getElementById('fcExample').textContent = c.e;
+  const known = state.fcMastered.includes(c.id);
+  const btn = document.getElementById('fcKnowBtn');
+  btn.textContent = known ? '★ Mastered!' : '✓ I Know This!';
+  btn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm text-white ' + (known ? 'bg-amber-500 hover:bg-amber-600' : 'bg-teal-600 hover:bg-teal-700');
+  document.getElementById('fcCounter').textContent = `Card ${fcIdx + 1} of ${fcList.length}`;
+  document.getElementById('fcMasteredText').textContent = `Mastered: ${state.fcMastered.length} / ${FLIPCARDS.length}`;
+  document.getElementById('fcProgBar').style.width = Math.round((state.fcMastered.length / FLIPCARDS.length) * 100) + '%';
+}
+function flipCard() { document.getElementById('fcCard').classList.toggle('rotate-y-180'); }
+function nextFC() { fcIdx = (fcIdx + 1) % fcList.length; renderFC(); }
+function prevFC() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFC(); }
+function shuffleFC() { fcList.sort(() => Math.random() - 0.5); fcIdx = 0; renderFC(); }
+function toggleKnowFC() {
+  const id = fcList[fcIdx].id;
+  const i = state.fcMastered.indexOf(id);
+  if (i === -1) state.fcMastered.push(id); else state.fcMastered.splice(i, 1);
+  saveState(); renderFC();
+}
+function speakFC() { speakText(fcList[fcIdx].b + '. ' + fcList[fcIdx].e); }
+document.addEventListener('keydown', e => {
+  if (document.getElementById('sec-flipcards').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextFC();
+  else if (e.key === 'ArrowLeft') prevFC();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// ======================== 4. 150 MCQs ========================
+const MCQS = [
+  // UNIT 7 (1-50)
+  [7,"___ do you live in Spain? — Near Barcelona.",["Where","Who","When","Why"],0,"Use 'Where' to ask about a place."],
+  [7,"___ is your best friend? — Javier.",["What","Who","Where","How"],1,"Use 'Who' to ask about a person."],
+  [7,"___ does your best friend do? — He's a physiotherapist.",["Who","Where","What","When"],2,"Use 'What' to ask about a job or thing."],
+  [7,"___ are you in Germany again? — Next October.",["When","Where","Who","Why"],0,"Use 'When' to ask about a time or date."],
+  [7,"___ old are the children? — Six and four.",["What","Who","Where","How"],3,"Use 'How old' to ask about age."],
+  [7,"___ languages do you speak? — Three.",["How much","How many","How old","What"],1,"Use 'How many' for countable numbers."],
+  [7,"___ do you like living in Spain? — Because the weather is fantastic.",["What","When","Why","Who"],2,"Use 'Why' when the answer starts with 'Because'."],
+  [7,"___ does a cup of coffee cost? — About £2.",["How many","How much","How old","Where"],1,"Use 'How much' to ask about price."],
+  [7,"Alan Jones is a famous international ___.",["journalist","footballer","businessman","doctor"],1,"In Unit 7, Alan Jones is a famous footballer."],
+  [7,"Alan's favourite city in Spain is ___.",["Madrid","New York","Barcelona","London"],2,"Alan says Barcelona is his favourite city in Spain."],
+  [7,"Alan's favourite day of the week is ___ because there's no training.",["Monday","Saturday","Sunday","Friday"],0,"Monday is Alan's favourite day because he has no training."],
+  [7,"Our daughters love pizza; it's ___ favourite food.",["they","them","their","our"],2,"Use 'their' before a noun ('favourite food')."],
+  [7,"Javier often works with ___ and the team.",["I","me","my","mine"],1,"After a preposition ('with'), use the object pronoun 'me'."],
+  [7,"He really likes working with ___!",["we","our","us","they"],2,"After 'with', use the object pronoun 'us'."],
+  [7,"The baby wakes ___ up early, but we love them all!",["us","we","our","they"],0,"After the verb 'wakes', use the object pronoun 'us'."],
+  [7,"I don't drink milk. I don't like ___.",["him","her","it","them"],2,"'Milk' is a singular thing, so use 'it'."],
+  [7,"Do you like cats? — No, I hate ___!",["it","him","them","they"],2,"'Cats' is plural, so use the object pronoun 'them'."],
+  [7,"Our teacher gives ___ a lot of homework.",["we","us","our","they"],1,"After 'gives', use the object pronoun 'us'."],
+  [7,"She watches me, and I watch ___.",["she","her","hers","him"],1,"After 'watch', use the object pronoun 'her'."],
+  [7,"Maria's English is very good. I always understand ___.",["she","her","him","them"],1,"Maria is female, so use the object pronoun 'her'."],
+  [7,"I like Mike. Let's invite ___ to our house.",["he","his","him","her"],2,"Mike is male, so use the object pronoun 'him'."],
+  [7,"The birds are singing! Listen to ___.",["they","their","them","it"],2,"'Birds' is plural, so use 'them' after 'listen to'."],
+  [7,"This homework is so difficult. I can't do ___.",["it","them","him","her"],0,"'Homework' is singular/uncountable, so use 'it'."],
+  [7,"James is a waiter. ___ son's a waiter, too.",["He","Him","His","Her"],2,"Use possessive 'His' before 'son'."],
+  [7,"Sue's a doctor. ___ daughter's a doctor, too.",["She","Her","His","Their"],1,"Use possessive 'Her' before 'daughter'."],
+  [7,"The cat eats ___ food, then it eats the rabbit's food.",["it","it's","its","his"],2,"'its' (no apostrophe) is the possessive for an animal/thing."],
+  [7,"'___ is my favourite photo.' (holding the photo in your hand)",["This","That","These","Who"],0,"Use 'This' for one thing near you."],
+  [7,"'Who's ___? The guy in the hat over there?'",["this","that","it","he"],1,"Use 'that' for a person or thing far away."],
+  [7,"'Hi, Larry. ___ is James. How are you?' (on the phone)",["That","This","It","He"],1,"On the phone, we say 'This is [name]'."],
+  [7,"'How much is ___ coat over there? The black one.'",["this","that","these","here"],1,"Use 'that' when pointing to something far away."],
+  [7,"This pizza is ___! I love it.",["awful","terrible","delicious","miserable"],2,"'Delicious' means very tasty food."],
+  [7,"Ugh! This coffee is ___! I can't drink it.",["lovely","awful","delicious","wonderful"],1,"'Awful' means very bad."],
+  [7,"The opposite of 'expensive' is ___.",["big","old","cheap","cold"],2,"Expensive (£500) ↔ Cheap (£2)."],
+  [7,"The opposite of 'right' is ___.",["wrong","small","new","hot"],0,"Right (2+2=4) ↔ Wrong (2+2=5)."],
+  [7,"The opposite of 'happy' is ___.",["lovely","miserable","friendly","nice"],1,"Happy Annie ↔ Miserable Mike."],
+  [7,"In San Francisco, Ali and Ahmed's hotel is old but ___.",["terrible","comfortable","awful","wrong"],1,"In their email, the hotel is 'old but comfortable'."],
+  [7,"In San Francisco, the weather is cold and ___ (rain and fog).",["sunny","hot","wet","dry"],2,"Rain and fog make the weather cold and wet."],
+  [7,"Mike's flat costs £1,000 a week, so it is very ___.",["cheap","expensive","small","happy"],1,"£1,000 a week is very expensive!"],
+  [7,"Where do you buy aspirin?",["a post office","a chemist's","a café","a clothes shop"],1,"You buy aspirin and medicine at a chemist's."],
+  [7,"Where do you catch a train?",["a railway station","a post office","a chemist's","a café"],0,"You catch a train at a railway station."],
+  [7,"Where do you post a parcel?",["a clothes shop","a café","a post office","a chemist's"],2,"You post a parcel and buy stamps at a post office."],
+  [7,"'Hello. Can I ___ this jumper, please?' — 'Sure. The changing rooms are over there.'",["catch","post","try on","buy"],2,"In a clothes shop, we say 'Can I try on...?'"],
+  [7,"'Can I ___ by debit card?' — 'No problem. Enter your PIN.'",["pay","buy","try","give"],0,"We say 'pay by debit card' or 'pay by credit card'."],
+  [7,"'Do you want a ___ or a return ticket to Brighton?'",["one","single","double","small"],1,"Train tickets are 'single' (one way) or 'return' (both ways)."],
+  [7,"Pete's married ___ Jane.",["with","for","to","at"],2,"We always say 'married to' someone."],
+  [7,"What do you do ___ your free time?",["on","at","in","to"],2,"We say 'in your free time'."],
+  [7,"I have a present ___ you!",["to","for","of","with"],1,"We say 'a present for you'."],
+  [7,"Look ___ that photo! Is that you?",["to","in","at","on"],2,"We say 'look at' something."],
+  [7,"In the evening I listen ___ the radio.",["at","for","with","to"],3,"We always say 'listen to'."],
+  [7,"This is a photo ___ me with my brother.",["of","to","for","at"],0,"We say 'a photo of' someone."],
+  // UNIT 8 (51-100)
+  [8,"We eat dinner in the ___.",["bathroom","dining room","bedroom","garage"],1,"We eat meals in the dining room."],
+  [8,"We relax and watch TV in the ___.",["kitchen","bathroom","living room","garden"],2,"We relax and watch TV in the living room."],
+  [8,"We cook food in the ___.",["bedroom","kitchen","bathroom","dining room"],1,"We cook food in the kitchen."],
+  [8,"I have a shower in the ___.",["kitchen","living room","bathroom","bedroom"],2,"A shower is in the bathroom."],
+  [8,"I sleep in my ___.",["bedroom","kitchen","dining room","bathroom"],0,"We sleep in a bedroom."],
+  [8,"We keep milk cold in the ___.",["cooker","shower","fridge","desk"],2,"A fridge keeps food and milk cold."],
+  [8,"We cook lunch in/on the ___.",["fridge","cooker","sofa","lamp"],1,"A cooker is used for cooking food."],
+  [8,"I sit on the ___ when I watch TV.",["laptop","sofa","fridge","toilet"],1,"We sit on a sofa in the living room."],
+  [8,"I do my homework at my ___.",["desk","shower","cooker","fridge"],0,"We study and do homework at a desk."],
+  [8,"A ___ is a small computer you can carry.",["phone","laptop","lamp","poster"],1,"A laptop is a small portable computer."],
+  [8,"My brother's a ___. He works in a restaurant.",["cooker","cook","kitchen","fridge"],1,"A person is a 'cook'; the machine is a 'cooker'!"],
+  [8,"You can buy books in a ___.",["library","bookshop","chemist's","bank"],1,"You buy books in a bookshop (you borrow them in a library)."],
+  [8,"___ an old sofa in Robert's living room.",["There are","There's","Is there","Are there"],1,"'An old sofa' is singular (1), so use 'There's'."],
+  [8,"___ two armchairs in the living room.",["There's","There is","There are","Is there"],2,"'Two armchairs' is plural, so use 'There are'."],
+  [8,"___ a TV in your bedroom?",["Is there","Are there","Is","There is"],0,"For a singular question, use 'Is there a...?'"],
+  [8,"___ any posters on the wall?",["Is there","Are there","There are","Are"],1,"For a plural question, use 'Are there any...?'"],
+  [8,"Is there a desk? — No, ___.",["there aren't","there isn't","it isn't","there is"],1,"Singular negative short answer: 'No, there isn't.'"],
+  [8,"Are there any photographs? — No, ___.",["there isn't","there aren't","they aren't","no there"],1,"Plural negative short answer: 'No, there aren't.'"],
+  [8,"There ___ a computer in my room.",["aren't","isn't","not","is no"],1,"Singular negative: 'There isn't a...'"],
+  [8,"There ___ any eggs in the fridge.",["isn't","aren't","not","is"],1,"Plural negative: 'There aren't any...'"],
+  [8,"Choose the correct sentence:",["Is a sofa in the living room?","Is there a sofa in the living room?","Are there a sofa in the living room?","There is a sofa in the living room?"],1,"Always include 'there': 'Is there a sofa...?'"],
+  [8,"Choose the correct sentence:",["There's games console on the floor.","There's a games console on the floor.","There are a games console on the floor.","Is there games console on the floor."],1,"Don't forget 'a' before a singular noun: 'There's a games console'."],
+  [8,"Choose the correct sentence:",["Are there a poster on the wall?","Are there any posters on the wall?","Is there any posters on the wall?","There aren't a posters on the wall."],1,"Plural questions use 'Are there any + plural noun?'"],
+  [8,"___ 15 students in my class.",["There is","There are","Are","Is there"],1,"15 students is plural, so use 'There are'."],
+  [8,"Robert's laptop is ___ the desk.",["in","on","under","next"],1,"Things on a flat surface use 'on'."],
+  [8,"His car keys are ___ the drawer.",["on","in","under","next to"],1,"Inside a drawer uses 'in'."],
+  [8,"His trainers are ___ the bed (on the floor below it).",["in","on","under","next"],2,"Below something uses 'under'."],
+  [8,"The lamp is ___ the bed.",["next","next to","in","under to"],1,"Always use two words: 'next to'."],
+  [8,"Paul! Come on! Your lunch is ___ the table.",["in","on","under","next"],1,"Food sits 'on' the table."],
+  [8,"The books are ___ the corner of the room.",["in","under","on","next"],0,"We say 'in the corner'."],
+  [8,"Vancouver is in south-west ___.",["the US","England","Canada","Australia"],2,"Vancouver is a famous city in south-west Canada."],
+  [8,"In Vancouver, it rains a lot in ___.",["summer","autumn and winter","July","August"],1,"The text says it rains a lot in autumn and winter."],
+  [8,"North America's biggest park in Vancouver is ___.",["Hyde Park","Central Park","Stanley Park","Ashridge Park"],2,"Stanley Park is in Vancouver."],
+  [8,"Vancouver has slow, old trolley buses and the fast, modern ___.",["SkyTrain","Eurostar","Underground","Metro"],0,"Vancouver's modern train is called the SkyTrain."],
+  [8,"Taking the ___ is a great way to see Vancouver from the water.",["taxi","ferry","car","plane"],1,"A ferry is a boat that crosses water."],
+  [8,"Berkhamsted is a historic market town 26 miles north of ___.",["Paris","London","Oxford","Vancouver"],1,"Berkhamsted is 26 miles north of London."],
+  [8,"Berkhamsted's castle is more than ___ years old.",["100","500","1,000","2,000"],2,"The guide says the castle is more than 1,000 years old."],
+  [8,"In Berkhamsted, there is a street market ___ days a week.",["two","three","five","seven"],0,"The market is every Wednesday and Sunday (two days)."],
+  [8,"You can get a ___ at a railway station.",["bus","train","plane","ferry"],1,"Trains leave from a railway station."],
+  [8,"'Excuse me! ___ a bank near here?'",["Is","Is there","Are there","Where"],1,"Use 'Is there a... near here?' to ask politely."],
+  [8,"'Excuse me! How do I ___ the railway station?'",["go","get to","walk","find to"],1,"We say 'How do I get to [place]?'"],
+  [8,"The arrow pointing straight up means '___'.",["turn left","turn right","go straight on","go back"],2,"An upward arrow means 'go straight on'."],
+  [8,"'Go down the High Street. ___ left into Albion Road.'",["Go","Turn","Look","Walk"],1,"We say 'Turn left' or 'Turn right'."],
+  [8,"'It's ___ the right, next to the library.'",["in","at","on","to"],2,"We say 'on the left' and 'on the right'."],
+  [8,"I like coffee ___ I like tea.",["but","and","because","so"],1,"Use 'and' to add two similar ideas."],
+  [8,"I like this city, ___ I don't like the weather.",["and","but","so","because"],1,"Use 'but' to show contrast (good vs bad)."],
+  [8,"I start work at 5.00 in the morning, ___ I go to bed early.",["because","but","so","and"],2,"Use 'so' to show the result."],
+  [8,"I like my job ___ it's interesting.",["so","but","because","and"],2,"Use 'because' to give a reason."],
+  [8,"I want to go shopping, ___ I don't have any money.",["and","so","but","because"],2,"Use 'but' for a contrasting problem."],
+  [8,"I want to move ___ I need a bigger house.",["so","because","but","and"],1,"'I need a bigger house' is the reason → 'because'."],
+  // UNIT 9 (101-150)
+  [9,"How do we say the year 1840?",["eighteen fourteen","eighteen forty","eight hundred forty","one eight four zero"],1,"18 = eighteen, 40 = forty."],
+  [9,"How do we say the year 1996?",["nineteen ninety-six","nineteen sixty-nine","one thousand ninety-six","ninety ninety-six"],0,"19 = nineteen, 96 = ninety-six."],
+  [9,"How do we say the year 2005?",["twenty five","two thousand and five","two hundred and five","twenty oh five"],1,"For 2001–2009, we say 'two thousand and...'."],
+  [9,"How do we say the year 2017?",["two hundred seventeen","twenty seventeen","twenty seventy","two thousand seventy"],1,"20 = twenty, 17 = seventeen."],
+  [9,"When ___ you born?",["was","were","are","did"],1,"'You' always takes 'were' in the past."],
+  [9,"I ___ born in 1995.",["were","am","was","did"],2,"'I' takes 'was' in the past."],
+  [9,"Where ___ your father born?",["were","was","is","are"],1,"'Your father' (he) takes 'was'."],
+  [9,"When ___ your parents born?",["was","were","is","did"],1,"'Your parents' (they) takes 'were'."],
+  [9,"My parents ___ both born in 1961. My mother was born in 1963.",["wasn't","weren't","aren't","isn't"],1,"'My parents' is plural → negative is 'weren't'."],
+  [9,"'Was he at home yesterday?' — 'No, he ___.'",["weren't","wasn't","isn't","didn't"],1,"Singular negative short answer: 'No, he wasn't.'"],
+  [9,"'Were you at work yesterday?' — 'Yes, we ___.'",["was","were","are","did"],1,"'We' takes 'were'."],
+  [9,"'Were they at school yesterday morning?' — 'No, they ___.'",["wasn't","weren't","aren't","didn't"],1,"'They' negative short answer: 'No, they weren't.'"],
+  [9,"Jane Austen was an English ___.",["nurse","writer","surgeon","princess"],1,"Jane Austen was a famous English writer."],
+  [9,"Ibn Sina was a famous physician and ___.",["philosopher","racing driver","general","traveller"],0,"Ibn Sina was a physician and philosopher."],
+  [9,"William Shakespeare was born in ___ in 1564.",["Italy","Spain","England","Greece"],2,"Shakespeare was born in Stratford-upon-Avon, England."],
+  [9,"Ibn Battuta was a famous ___ born in Tangier, Morocco.",["traveller","surgeon","nurse","writer"],0,"Ibn Battuta was a famous traveller."],
+  [9,"Abu Al-Qasim Al-Zahrawi was a famous ___.",["writer","surgeon","general","racing driver"],1,"Al-Zahrawi was a famous surgeon born in Córdoba."],
+  [9,"Florence Nightingale was a famous ___.",["princess","nurse","philosopher","traveller"],1,"Florence Nightingale was a famous nurse."],
+  [9,"Ayrton Senna was a Brazilian ___.",["surgeon","writer","racing driver","general"],2,"Ayrton Senna won the Formula One World Championship 3 times."],
+  [9,"Ayrton Senna moved to England in 1982 and raced in ___.",["football","Formula One","tennis","sailing"],1,"Formula One is the top level of racing car competitions."],
+  [9,"What is the Past Simple of 'buy'?",["buyed","bought","brought","buying"],1,"Irregular verb: buy → bought."],
+  [9,"What is the Past Simple of 'go'?",["goed","gone","went","was"],2,"Irregular verb: go → went."],
+  [9,"What is the Past Simple of 'see'?",["seed","saw","seen","say"],1,"Irregular verb: see → saw."],
+  [9,"What is the Past Simple of 'find'?",["finded","founded","found","fought"],2,"Irregular verb: find → found."],
+  [9,"What is the Past Simple of 'give'?",["gived","gave","given","got"],1,"Irregular verb: give → gave."],
+  [9,"What is the Past Simple of 'take'?",["taked","took","taken","talked"],1,"Irregular verb: take → took."],
+  [9,"What is the Past Simple of 'make'?",["maked","made","make","met"],1,"Irregular verb: make → made."],
+  [9,"What is the Past Simple of 'say'?",["sayed","saw","said","sold"],2,"Irregular verb: say → said."],
+  [9,"What is the Past Simple of 'come'?",["comed","came","come","went"],1,"Irregular verb: come → came."],
+  [9,"What is the Past Simple of 'have'?",["haved","has","had","did"],2,"Irregular verb: have → had."],
+  [9,"In the Jeddah story, the two brothers ___ an old, dirty vase.",["find","found","founded","saw"],1,"Past Simple of find is 'found'."],
+  [9,"They ___ the vase for SR 200.",["buy","buyed","bought","gave"],2,"Past Simple of buy is 'bought'."],
+  [9,"The boys ___ the vase to an expert in Riyadh.",["taked","took","went","gave"],1,"Past Simple of take is 'took'."],
+  [9,"The expert ___ them SR 1 million for the vase!",["gived","gave","bought","made"],1,"Past Simple of give is 'gave'."],
+  [9,"The man in Jeddah market was very ___ when he read the newspaper.",["happy","upset","rich","funny"],1,"He sold a 1-million-Riyal vase for 200 Riyals, so he was very upset!"],
+  [9,"In Sam Smith's story, yesterday morning he ___ to London to buy a computer.",["go","went","came","took"],1,"Past Simple of go is 'went'."],
+  [9,"Sam ___ a lovely computer for £499, then saw it on TV for £299!",["bought","buyed","found","made"],0,"He bought it for £499."],
+  [9,"Yesterday I met my mother and we ___ lunch in a restaurant.",["did","went","had","made"],2,"We say 'have lunch' → past: 'had lunch'."],
+  [9,"Last Friday I ___ a lot of housework because my house was a mess.",["had","went","did","made"],2,"We say 'do housework' → past: 'did'."],
+  [9,"Yesterday was a lovely day, so I ___ for a walk in the park.",["had","did","went","walked"],2,"We say 'go for a walk' → past: 'went for a walk'."],
+  [9,"Usually I walk, but yesterday I ___ to work by bus.",["had","did","went","came"],2,"We say 'go to work' → past: 'went to work'."],
+  [9,"I ___ a lot of exercise yesterday. I went to the gym.",["had","did","went","made"],1,"We say 'do exercise' → past: 'did'."],
+  [9,"The talk wasn't very good, so we ___ home early.",["had","did","went","took"],2,"We say 'go home' → past: 'went home'."],
+  [9,"Which phrase uses 'have'?",["___ shopping","___ my homework","___ a shower","___ on holiday"],2,"We say 'have a shower'."],
+  [9,"Which month comes after January?",["March","February","April","December"],1,"January, February, March..."],
+  [9,"Which month comes between August and October?",["July","November","September","June"],2,"August, September, October."],
+  [9,"How do we write 'third' as a short ordinal number?",["3th","3rd","3nd","3st"],1,"1st, 2nd, 3rd (third)."],
+  [9,"My date of birth is ___ September.",["on","at","in","to"],2,"Use 'in' before a month alone ('in September')."],
+  [9,"My date of birth is ___ the third of March.",["in","on","at","to"],1,"Use 'on' before a specific date ('on the third of March')."],
+  [9,"I was born ___ two o'clock in the morning.",["in","on","at","for"],2,"Use 'at' before a clock time ('at two o'clock')."]
+];
+
+let mcqFilter = 'all', mcqSet = 0, mcqFocusMode = false, mcqFocusIdx = 0;
+
+function getFilteredMCQs() {
+  return MCQS.map((q, i) => ({ q, i })).filter(item => {
+    if (mcqFilter === 'all') return true;
+    if (mcqFilter === 'todo') {
+      const a = state.mcqAnswers[item.i];
+      return a === undefined || a !== item.q[3];
+    }
+    return item.q[0] === mcqFilter;
+  });
+}
+function setMCQFilter(f) {
+  mcqFilter = f; mcqSet = 0; mcqFocusIdx = 0;
+  document.querySelectorAll('#mcqFilter .mcq-pill').forEach(p => {
+    const active = String(p.dataset.f) === String(f);
+    p.className = 'mcq-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  renderMCQs();
+}
+function toggleMCQMode() {
+  mcqFocusMode = !mcqFocusMode; mcqFocusIdx = 0;
+  document.getElementById('mcqModeBtn').textContent = mcqFocusMode ? '🎯 Focus Mode: ON' : '🎯 Focus Mode: OFF';
+  renderMCQs();
+}
+function renderMCQs() {
+  const list = getFilteredMCQs();
+  const score = Object.entries(state.mcqAnswers).filter(([i, a]) => MCQS[i] && MCQS[i][3] === a).length;
+  document.getElementById('mcqScore').textContent = score;
+  document.getElementById('mcqAttempted').textContent = Object.keys(state.mcqAnswers).length;
+  const setBar = document.getElementById('mcqSetBar');
+  const box = document.getElementById('mcqList');
+  if (list.length === 0) {
+    setBar.innerHTML = '';
+    box.innerHTML = '<div class="bg-white border border-stone-200 rounded-2xl p-8 text-center font-bold text-teal-700">🎉 Amazing! No mistakes or unanswered questions left here!</div>';
+    return;
+  }
+  if (mcqFocusMode) {
+    setBar.innerHTML = '';
+    if (mcqFocusIdx >= list.length) mcqFocusIdx = 0;
+    const item = list[mcqFocusIdx];
+    box.innerHTML = renderSingleMCQ(item.q, item.i) + `
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="mcqFocusIdx=Math.max(0,mcqFocusIdx-1);renderMCQs()" class="px-4 py-2 rounded-xl bg-white border border-stone-300 font-bold text-sm">← Prev</button>
+        <span class="text-xs font-bold text-slate-500">Question ${mcqFocusIdx + 1} / ${list.length}</span>
+        <button onclick="mcqFocusIdx=Math.min(${list.length - 1},mcqFocusIdx+1);renderMCQs()" class="px-4 py-2 rounded-xl bg-navy text-white font-bold text-sm">Next →</button>
+      </div>`;
+  } else {
+    const totalSets = Math.ceil(list.length / 10);
+    if (mcqSet >= totalSets) mcqSet = 0;
+    setBar.innerHTML = Array.from({ length: totalSets }, (_, s) => `
+      <button onclick="mcqSet=${s};renderMCQs()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${s === mcqSet ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-stone-300 hover:bg-stone-100'}">Set ${s + 1}</button>
+    `).join('');
+    box.innerHTML = list.slice(mcqSet * 10, (mcqSet + 1) * 10).map(item => renderSingleMCQ(item.q, item.i)).join('');
+  }
+}
+function renderSingleMCQ(q, idx) {
+  const chosen = state.mcqAnswers[idx];
+  const answered = chosen !== undefined;
+  const opts = q[2].map((o, oi) => {
+    let cls = 'text-left p-3 rounded-xl border-2 font-semibold text-sm transition ';
+    if (!answered) cls += 'bg-white border-stone-200 hover:border-indigo-400 hover:bg-indigo-50 text-navy';
+    else if (oi === q[3]) cls += 'bg-teal-50 border-teal-500 text-teal-900';
+    else if (oi === chosen) cls += 'bg-rose-50 border-rose-500 text-rose-900';
+    else cls += 'bg-stone-50 border-stone-200 text-slate-400';
+    return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="answerMCQ(${idx},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`;
+  }).join('');
+  const fb = answered ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold ${chosen === q[3] ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}">
+    ${chosen === q[3] ? '✅ Great job!' : '💡 Not quite — the answer is <b>' + q[2][q[3]] + '</b>.'} ${q[4]}
+  </div>` : '';
+  return `<div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+    <div class="text-xs font-extrabold text-slate-400 mb-1">Q${idx + 1} • Unit ${q[0]}</div>
+    <div class="font-bold text-navy mb-3 text-sm sm:text-base">${q[1]}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opts}</div>
+    ${fb}
+  </div>`;
+}
+function answerMCQ(idx, oi) { state.mcqAnswers[idx] = oi; saveState(); renderMCQs(); }
+function confirmResetMCQ() {
+  openModal('Reset 150 MCQs?', 'Clear your answers for the 150 practice MCQs and start fresh?', 'Yes, Reset', () => {
+    state.mcqAnswers = {}; saveState(); renderMCQs();
+  });
+}
+
+// ======================== 5. BUILD SENTENCES (20) ========================
+const SENTENCES = [
+  {id:0, u:7, w:["Where","do","you","live","in","Spain?"]},
+  {id:1, u:7, w:["Our","teacher","gives","us","a","lot","of","homework."]},
+  {id:2, u:7, w:["Can","I","try","on","this","jumper,","please?"]},
+  {id:3, u:7, w:["My","cousin's","married","to","her."]},
+  {id:4, u:7, w:["How","much","does","a","coffee","cost?"]},
+  {id:5, u:7, w:["My","grandmother","lives","with","them."]},
+  {id:6, u:8, w:["Is","there","a","sofa","in","the","living","room?"]},
+  {id:7, u:8, w:["There","aren't","any","eggs","in","the","fridge."]},
+  {id:8, u:8, w:["The","lamp","is","next","to","the","bed."]},
+  {id:9, u:8, w:["His","car","keys","are","in","the","drawer."]},
+  {id:10, u:8, w:["Are","there","any","posters","on","the","wall?"]},
+  {id:11, u:8, w:["How","do","I","get","to","the","railway","station?"]},
+  {id:12, u:8, w:["Go","straight","on","and","turn","left."]},
+  {id:13, u:8, w:["I","start","work","early,","so","I","am","tired."]},
+  {id:14, u:9, w:["When","were","you","born?"]},
+  {id:15, u:9, w:["Shakespeare","was","born","in","England","in","1564."]},
+  {id:16, u:9, w:["My","parents","weren't","born","in","1961."]},
+  {id:17, u:9, w:["They","bought","the","vase","for","200","Riyals."]},
+  {id:18, u:9, w:["Yesterday","we","had","lunch","in","a","restaurant."]},
+  {id:19, u:9, w:["My","date","of","birth","is","on","the","third","of","March."]}
+];
+let sentList = [...SENTENCES], sentIdx = 0, sentBank = [], sentPlaced = [];
+
+function filterSentences(u) {
+  document.querySelectorAll('#sentFilter .sent-pill').forEach(p => {
+    const active = String(p.dataset.f) === String(u);
+    p.className = 'sent-pill px-3.5 py-1.5 rounded-full text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  sentList = u === 'all' ? [...SENTENCES] : SENTENCES.filter(s => s.u === u);
+  initSentence(0);
+}
+function initSentence(idx) {
+  sentIdx = idx;
+  const s = sentList[sentIdx];
+  sentBank = [...s.w].sort(() => Math.random() - 0.5);
+  if (sentBank.join(' ') === s.w.join(' ') && sentBank.length > 1) [sentBank[0], sentBank[1]] = [sentBank[1], sentBank[0]];
+  sentPlaced = [];
+  document.getElementById('sentFeedback').innerHTML = '';
+  document.getElementById('sentListenBtn').classList.add('hidden');
+  renderSentence();
+}
+function renderSentence() {
+  const s = sentList[sentIdx];
+  document.getElementById('sentUnitBadge').textContent = 'Unit ' + s.u;
+  document.getElementById('sentProgress').textContent = `Sentence ${sentIdx + 1} / ${sentList.length} • Total Solved: ${state.sentSolved.length} / 20`;
+  document.getElementById('sentAnswerZone').innerHTML = sentPlaced.length === 0
+    ? '<span class="text-slate-400 text-sm">Tap words below to build the sentence here...</span>'
+    : sentPlaced.map((bi, pi) => `<button onclick="removeSentWord(${pi})" class="px-3.5 py-2 rounded-xl bg-navy text-white font-bold text-sm shadow-sm hover:bg-indigo-800">${sentBank[bi]}</button>`).join('');
+  document.getElementById('sentWordBank').innerHTML = sentBank.map((w, bi) =>
+    `<button onclick="addSentWord(${bi})" ${sentPlaced.includes(bi) ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl border-2 font-bold text-sm transition ${sentPlaced.includes(bi) ? 'opacity-30 bg-stone-100 border-stone-200' : 'bg-white border-indigo-200 text-navy hover:bg-indigo-50 shadow-sm'}">${w}</button>`
+  ).join('');
+}
+function addSentWord(bi) { if (!sentPlaced.includes(bi)) { sentPlaced.push(bi); renderSentence(); } }
+function removeSentWord(pi) { sentPlaced.splice(pi, 1); renderSentence(); }
+function clearSentence() { sentPlaced = []; document.getElementById('sentFeedback').innerHTML = ''; renderSentence(); }
+function hintSentence() {
+  const target = sentList[sentIdx].w;
+  let nextPos = 0;
+  while (nextPos < sentPlaced.length && sentBank[sentPlaced[nextPos]] === target[nextPos]) nextPos++;
+  sentPlaced = sentPlaced.slice(0, nextPos);
+  if (nextPos < target.length) {
+    const bi = sentBank.findIndex((w, i) => w === target[nextPos] && !sentPlaced.includes(i));
+    if (bi !== -1) sentPlaced.push(bi);
+  }
+  renderSentence();
+}
+function revealSentence() {
+  const target = sentList[sentIdx].w;
+  sentPlaced = [];
+  target.forEach(word => {
+    const bi = sentBank.findIndex((w, i) => w === word && !sentPlaced.includes(i));
+    if (bi !== -1) sentPlaced.push(bi);
+  });
+  renderSentence();
+  document.getElementById('sentListenBtn').classList.remove('hidden');
+  document.getElementById('sentFeedback').innerHTML = `<div class="p-3 rounded-xl bg-indigo-50 text-indigo-800 text-sm font-bold">👁️ Answer: "${target.join(' ')}"</div>`;
+}
+function checkSentence() {
+  const s = sentList[sentIdx];
+  const target = s.w.join(' ');
+  const attempt = sentPlaced.map(bi => sentBank[bi]).join(' ');
+  const fb = document.getElementById('sentFeedback');
+  if (attempt === target) {
+    fb.innerHTML = `<div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-sm font-bold">✅ Perfect! "${target}"</div>`;
+    document.getElementById('sentListenBtn').classList.remove('hidden');
+    if (!state.sentSolved.includes(s.id)) { state.sentSolved.push(s.id); saveState(); renderSentence(); }
+  } else {
+    fb.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-bold">💡 Not quite yet! Try again or tap <b>Hint</b>.</div>`;
+  }
+}
+function speakCurrentSentence() { speakText(sentList[sentIdx].w.join(' ')); }
+function nextSentence() { initSentence((sentIdx + 1) % sentList.length); }
+function prevSentence() { initSentence((sentIdx - 1 + sentList.length) % sentList.length); }
+
+// ======================== 6. MATCH GAME (6 ROUNDS) ========================
+const MATCH_ROUNDS = [
+  { title: "Round 1 (Unit 7): Question Words & Answers", pairs: [
+    ["Where?", "In Germany."], ["When?", "On Sunday."], ["Who?", "Peter."], ["Why?", "Because I like it."], ["How many?", "Three."]
+  ]},
+  { title: "Round 2 (Unit 7): Pronouns & Opposites", pairs: [
+    ["he → object", "him"], ["we → object", "us"], ["expensive ↔", "cheap"], ["happy ↔", "miserable"], ["right ↔", "wrong"]
+  ]},
+  { title: "Round 3 (Unit 7): Places & Activities", pairs: [
+    ["a chemist's", "buy some aspirin"], ["a railway station", "catch a train"], ["a post office", "post a parcel"], ["a clothes shop", "try on a jumper"], ["a café", "have a coffee"]
+  ]},
+  { title: "Round 4 (Unit 8): Rooms, Furniture & Prepositions", pairs: [
+    ["keep milk cold", "fridge"], ["cook lunch", "cooker"], ["relax & watch TV", "living room"], ["inside a drawer", "in"], ["beside the bed", "next to"]
+  ]},
+  { title: "Round 5 (Unit 9): Present → Past Irregular Verbs", pairs: [
+    ["buy", "bought"], ["go", "went"], ["see", "saw"], ["take", "took"], ["find", "found"]
+  ]},
+  { title: "Round 6 (Unit 9): have/do/go & Dates/Years", pairs: [
+    ["have", "a shower"], ["do", "my homework"], ["go", "for a walk"], ["in", "September"], ["on", "the 3rd of March"]
+  ]}
+];
+let currentMatchRound = 0, matchLeftIdx = null, matchMatched = [], matchAttempts = 0, matchRightOrder = [];
+
+function renderMatchPills() {
+  document.getElementById('matchRoundPills').innerHTML = MATCH_ROUNDS.map((r, i) => `
+    <button onclick="initMatchRound(${i})" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition ${i === currentMatchRound ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100'}">
+      ${state.matchCleared.includes(i) ? '✓ ' : ''}Round ${i + 1}
+    </button>
+  `).join('');
+}
+function initMatchRound(rIdx) {
+  currentMatchRound = rIdx; matchLeftIdx = null; matchMatched = []; matchAttempts = 0;
+  matchRightOrder = [0,1,2,3,4].sort(() => Math.random() - 0.5);
+  document.getElementById('matchDoneBanner').classList.add('hidden');
+  renderMatchPills(); renderMatchBoard();
+}
+function renderMatchBoard() {
+  const r = MATCH_ROUNDS[currentMatchRound];
+  document.getElementById('matchTitle').textContent = r.title;
+  document.getElementById('matchStats').textContent = `Matched: ${matchMatched.length} / 5 • Attempts: ${matchAttempts}`;
+  document.getElementById('matchLeft').innerHTML = r.pairs.map((p, i) => {
+    const m = matchMatched.includes(i), s = matchLeftIdx === i;
+    return `<button onclick="selectMatchLeft(${i})" ${m ? 'disabled' : ''} class="w-full min-h-[56px] p-3 rounded-2xl border-2 font-bold text-sm transition ${m ? 'bg-teal-50 border-teal-400 text-teal-800' : s ? 'bg-indigo-50 border-indigo-500 text-indigo-900 ring-2 ring-indigo-200' : 'bg-white border-stone-200 hover:border-indigo-300 text-navy'}">${p[0]}</button>`;
+  }).join('');
+  document.getElementById('matchRight').innerHTML = matchRightOrder.map(oi => {
+    const m = matchMatched.includes(oi);
+    return `<button id="mr-${oi}" onclick="selectMatchRight(${oi})" ${m ? 'disabled' : ''} class="w-full min-h-[56px] p-3 rounded-2xl border-2 font-bold text-sm transition ${m ? 'bg-teal-50 border-teal-400 text-teal-800' : 'bg-white border-stone-200 hover:border-indigo-300 text-navy'}">${r.pairs[oi][1]}</button>`;
+  }).join('');
+}
+function selectMatchLeft(i) { if (!matchMatched.includes(i)) { matchLeftIdx = i; renderMatchBoard(); } }
+function selectMatchRight(oi) {
+  if (matchLeftIdx === null || matchMatched.includes(oi)) return;
+  matchAttempts++;
+  if (matchLeftIdx === oi) {
+    matchMatched.push(oi); matchLeftIdx = null; renderMatchBoard();
+    if (matchMatched.length === 5) {
+      if (!state.matchCleared.includes(currentMatchRound)) { state.matchCleared.push(currentMatchRound); saveState(); renderMatchPills(); }
+      document.getElementById('matchDoneBanner').classList.remove('hidden');
+      document.getElementById('nextMatchBtn').classList.toggle('hidden', currentMatchRound >= 5);
+    }
+  } else {
+    const el = document.getElementById('mr-' + oi);
+    if (el) { el.classList.add('animate-shake', 'bg-rose-50', 'border-rose-400'); setTimeout(() => el.classList.remove('animate-shake', 'bg-rose-50', 'border-rose-400'), 380); }
+    document.getElementById('matchStats').textContent = `Matched: ${matchMatched.length} / 5 • Attempts: ${matchAttempts}`;
+  }
+}
+function nextMatchRound() { if (currentMatchRound < 5) initMatchRound(currentMatchRound + 1); }
+
+// ======================== 7. NEW: SPOT THE MISTAKE ========================
+const SPOT_SENTENCES = [
+  // Unit 7 (10)
+  {id:0, u:7, tokens:["Where","do","you","do","at","the","weekend?"], wrongIdx:0, fix:"What", choices:["What","Who","When"], hint:"Check the first question word. We are asking about an activity, not a place.", rule:"Use 'What' (not 'Where') to ask about activities."},
+  {id:1, u:7, tokens:["When","is","your","best","friend?"], wrongIdx:0, fix:"Who", choices:["Who","Where","What"], hint:"Check the question word. A best friend is a person!", rule:"Use 'Who' to ask about a person."},
+  {id:2, u:7, tokens:["How","many","does","a","cup","of","coffee","cost?"], wrongIdx:1, fix:"much", choices:["much","old","long"], hint:"Check the word after 'How'. We are asking about price/money.", rule:"Use 'How much' to ask about price or money."},
+  {id:3, u:7, tokens:["I","don't","drink","milk.","I","don't","like","them."], wrongIdx:7, fix:"it.", choices:["it.","him.","her."], hint:"Check the last pronoun. 'Milk' is singular/uncountable.", rule:"Use 'it' (not 'them') for a singular or uncountable noun like milk."},
+  {id:4, u:7, tokens:["Our","teacher","gives","we","a","lot","of","homework."], wrongIdx:3, fix:"us", choices:["us","our","they"], hint:"Check the pronoun after the verb 'gives'.", rule:"After a verb, use the object pronoun 'us' (not 'we')."},
+  {id:5, u:7, tokens:["She","watches","my,","and","I","watch","her."], wrongIdx:2, fix:"me,", choices:["me,","I,","mine,"], hint:"Check the pronoun after the verb 'watches'.", rule:"After a verb, use the object pronoun 'me' (not 'my')."},
+  {id:6, u:7, tokens:["Pete","is","great.","I","like","his","very","much."], wrongIdx:5, fix:"him", choices:["him","he","her"], hint:"Check the pronoun after 'like' referring to Pete.", rule:"After 'like', use the object pronoun 'him' (not 'his')."},
+  {id:7, u:7, tokens:["My","sister","has","a","daughter.","I","like","playing","with","she."], wrongIdx:9, fix:"her.", choices:["her.","hers.","him."], hint:"Check the last word after the preposition 'with'.", rule:"After a preposition ('with'), use the object pronoun 'her'."},
+  {id:8, u:7, tokens:["Look","for","that","photo!","Is","that","you?"], wrongIdx:1, fix:"at", choices:["at","in","to"], hint:"Check the little preposition after 'Look'.", rule:"We say 'Look at' a photo (not 'Look for')."},
+  {id:9, u:7, tokens:["Can","I","trying","on","this","jumper,","please?"], wrongIdx:2, fix:"try", choices:["try","tried","tries"], hint:"Check the verb after 'Can I'.", rule:"After 'Can I', always use the base verb: 'Can I try on...?'"},
+  // Unit 8 (10)
+  {id:10, u:8, tokens:["Are","there","a","sofa","in","the","living","room?"], wrongIdx:0, fix:"Is", choices:["Is","Do","Am"], hint:"Check the first word. 'A sofa' is singular (1 thing).", rule:"Use 'Is there' (not 'Are there') for one singular thing."},
+  {id:11, u:8, tokens:["There's","two","armchairs","in","Robert's","living","room."], wrongIdx:0, fix:"There are", choices:["There are","There is","Is there"], hint:"Check the start of the sentence. 'Two armchairs' is plural!", rule:"Use 'There are' (not 'There's') for two or more things."},
+  {id:12, u:8, tokens:["Are","there","a","posters","on","the","wall?"], wrongIdx:2, fix:"any", choices:["any","an","much"], hint:"Check the word before the plural noun 'posters'.", rule:"In plural questions, use 'any' (not 'a'): 'Are there any posters?'"},
+  {id:13, u:8, tokens:["My","car","keys","are","on","the","drawer."], wrongIdx:4, fix:"in", choices:["in","under","next"], hint:"Check the preposition. Keys go inside a drawer!", rule:"Use 'in' (not 'on') for things inside a drawer or bag."},
+  {id:14, u:8, tokens:["The","lamp","is","next","the","bed."], wrongIdx:3, fix:"next to", choices:["next to","next on","next in"], hint:"Check the preposition before 'the bed'. A small word is missing!", rule:"'Next to' is always two words: 'The lamp is next to the bed.'"},
+  {id:15, u:8, tokens:["There","isn't","any","photographs","in","his","room."], wrongIdx:1, fix:"aren't", choices:["aren't","is","not"], hint:"Check the verb after 'There'. 'Photographs' is plural!", rule:"Use 'There aren't any' (not 'isn't') with plural nouns."},
+  {id:16, u:8, tokens:["We","keep","cold","milk","in","the","cooker."], wrongIdx:6, fix:"fridge.", choices:["fridge.","shower.","sofa."], hint:"Check the last word. Which kitchen appliance keeps milk cold?", rule:"We keep milk cold in the 'fridge' (a cooker makes food hot!)."},
+  {id:17, u:8, tokens:["I","want","to","go","shopping,","and","I","don't","have","any","money."], wrongIdx:5, fix:"but", choices:["but","so","because"], hint:"Check the linking word. There is a contrast/problem here!", rule:"Use 'but' (not 'and') to connect two contrasting ideas."},
+  {id:18, u:8, tokens:["I","start","work","at","five","in","the","morning,","because","I","go","to","bed","early."], wrongIdx:8, fix:"so", choices:["so","but","and"], hint:"Check the linking word. Going to bed early is the RESULT.", rule:"Use 'so' (not 'because') to introduce a result."},
+  {id:19, u:8, tokens:["Go","straight","on.","It's","in","the","left,","next","to","the","chemist's."], wrongIdx:4, fix:"on", choices:["on","at","to"], hint:"Check the preposition before 'the left'.", rule:"For directions, we always say 'on the left' and 'on the right'."},
+  // Unit 9 (10)
+  {id:20, u:9, tokens:["Where","were","your","father","born?"], wrongIdx:1, fix:"was", choices:["was","is","are"], hint:"Check the past verb. 'Your father' is singular (he).", rule:"Use 'was' (not 'were') with singular subjects like 'your father'."},
+  {id:21, u:9, tokens:["When","was","your","parents","born?"], wrongIdx:1, fix:"were", choices:["were","is","are"], hint:"Check the past verb. 'Your parents' is plural (they).", rule:"Use 'were' (not 'was') with plural subjects like 'your parents'."},
+  {id:22, u:9, tokens:["Shakespeare","and","Diana","was","English."], wrongIdx:3, fix:"were", choices:["were","is","are"], hint:"Check the verb. There are TWO people (they).", rule:"Two people = plural, so use 'were' (not 'was')."},
+  {id:23, u:9, tokens:["Yesterday","I","go","to","London","to","buy","a","new","computer."], wrongIdx:2, fix:"went", choices:["went","goed","gone"], hint:"Check the verb. 'Yesterday' means Past Simple!", rule:"The Past Simple of 'go' is 'went'."},
+  {id:24, u:9, tokens:["The","brothers","buyed","an","antique","vase","for","SR","200."], wrongIdx:2, fix:"bought", choices:["bought","buy","brought"], hint:"Check the past verb. 'Buy' is an irregular verb!", rule:"The Past Simple of 'buy' is 'bought' (never 'buyed')."},
+  {id:25, u:9, tokens:["Yesterday","evening","I","seed","the","same","computer","on","TV."], wrongIdx:3, fix:"saw", choices:["saw","see","said"], hint:"Check the past verb. 'See' is an irregular verb!", rule:"The Past Simple of 'see' is 'saw' (never 'seed')."},
+  {id:26, u:9, tokens:["Yesterday","I","did","a","shower","at","seven","o'clock."], wrongIdx:2, fix:"had", choices:["had","went","made"], hint:"Check the verb before 'a shower'.", rule:"We say 'have a shower' → Past Simple: 'had a shower'."},
+  {id:27, u:9, tokens:["Last","weekend","I","made","my","homework","on","Saturday."], wrongIdx:3, fix:"did", choices:["did","had","went"], hint:"Check the verb before 'my homework'.", rule:"We say 'do homework' → Past Simple: 'did my homework'."},
+  {id:28, u:9, tokens:["My","date","of","birth","is","on","September."], wrongIdx:5, fix:"in", choices:["in","at","to"], hint:"Check the preposition before the month 'September'.", rule:"Use 'in' (not 'on') before a month alone: 'in September'."},
+  {id:29, u:9, tokens:["Her","birthday","is","in","the","third","of","March."], wrongIdx:3, fix:"on", choices:["on","at","to"], hint:"Check the preposition before a specific date ('the third of March').", rule:"Use 'on' (not 'in') before a specific date: 'on the third of March'."}
+];
+
+let spotFilter = 'all', spotList = [...SPOT_SENTENCES], spotIdx = 0;
+let spotStep = 1; // 1 = tap mistake, 2 = pick fix, 3 = solved
+
+function switchSpotTab(tab) {
+  const isA = tab === 'sentences';
+  document.getElementById('spotPanelSentences').classList.toggle('hidden', !isA);
+  document.getElementById('spotPanelTexts').classList.toggle('hidden', isA);
+  document.getElementById('spotSubA').className = 'px-4 py-2.5 rounded-xl font-extrabold text-sm transition ' + (isA ? 'bg-navy text-white shadow-sm' : 'bg-white border border-stone-300 text-navy hover:bg-stone-100');
+  document.getElementById('spotSubB').className = 'px-4 py-2.5 rounded-xl font-extrabold text-sm transition ' + (!isA ? 'bg-navy text-white shadow-sm' : 'bg-white border border-stone-300 text-navy hover:bg-stone-100');
+  if (!isA) renderTextDetective();
+}
+
+function filterSpot(u) {
+  spotFilter = u;
+  document.querySelectorAll('#spotUnitFilter .spot-pill').forEach(p => {
+    const active = String(p.dataset.f) === String(u);
+    p.className = 'spot-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  spotList = u === 'all' ? [...SPOT_SENTENCES] : SPOT_SENTENCES.filter(s => s.u === u);
+  spotIdx = 0;
+  loadSpotItem();
+}
+
+function loadSpotItem() {
+  const item = spotList[spotIdx];
+  spotStep = state.spotSolved.includes(item.id) ? 3 : 1;
+  renderSpotSentence();
+}
+
+function renderSpotSentence() {
+  const item = spotList[spotIdx];
+  document.getElementById('spotCounter').textContent = `Sentence ${spotIdx + 1} of ${spotList.length}`;
+  document.getElementById('spotSolvedText').textContent = `Solved: ${state.spotSolved.length} / 30`;
+  document.getElementById('spotProgBar').style.width = Math.round((state.spotSolved.length / 30) * 100) + '%';
+  document.getElementById('spotUnitBadge').textContent = 'Unit ' + item.u;
+
+  const stepLbl = document.getElementById('spotStepLabel');
+  if (spotStep === 1) { stepLbl.textContent = 'Step 1: Tap the mistake!'; stepLbl.className = 'text-xs font-extrabold text-amber-800 bg-amber-100 px-3 py-1 rounded-full'; }
+  else if (spotStep === 2) { stepLbl.textContent = 'Step 2: Choose the fix!'; stepLbl.className = 'text-xs font-extrabold text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full'; }
+  else { stepLbl.textContent = '✅ Solved!'; stepLbl.className = 'text-xs font-extrabold text-teal-800 bg-teal-100 px-3 py-1 rounded-full'; }
+
+  const chipsEl = document.getElementById('spotSentenceChips');
+  chipsEl.innerHTML = item.tokens.map((tok, ti) => {
+    if (spotStep === 3 && ti === item.wrongIdx) {
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-teal-100 border border-teal-400 text-teal-900">
+        <span class="line-through text-rose-500 text-base">${tok}</span>
+        <span>→</span>
+        <span class="font-extrabold text-teal-800">${item.fix}</span>
+      </span>`;
+    }
+    if (spotStep === 2 && ti === item.wrongIdx) {
+      return `<span class="px-2.5 py-1 rounded-xl bg-rose-100 border-2 border-rose-400 text-rose-700 line-through">${tok}</span>`;
+    }
+    return `<button onclick="tapSpotToken(${ti})" ${spotStep !== 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl transition ${spotStep === 1 ? 'hover:bg-amber-100 hover:text-amber-900 active:scale-95 cursor-pointer' : 'cursor-default'}">${tok}</button>`;
+  }).join('');
+
+  const fixBox = document.getElementById('spotFixBox');
+  if (spotStep === 2) {
+    fixBox.classList.remove('hidden');
+    const shuffled = [...item.choices].sort(() => Math.random() - 0.5);
+    document.getElementById('spotFixChoices').innerHTML = shuffled.map(ch =>
+      `<button onclick="pickSpotFix('${ch.replace(/'/g,"\\'")}')" class="px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 hover:border-teal-500 hover:bg-teal-50 text-navy font-extrabold text-sm shadow-sm transition">${ch}</button>`
+    ).join('');
+  } else {
+    fixBox.classList.add('hidden');
+  }
+
+  document.getElementById('spotListenBtn').classList.toggle('hidden', spotStep !== 3);
+  document.getElementById('spotHintBtn').classList.toggle('hidden', spotStep === 3);
+  document.getElementById('spotRevealBtn').classList.toggle('hidden', spotStep === 3);
+
+  if (spotStep === 3) {
+    const fullCorrect = item.tokens.map((t, i) => i === item.wrongIdx ? item.fix : t).join(' ');
+    document.getElementById('spotFeedback').innerHTML = `
+      <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-teal-900 text-sm">
+        <div class="font-extrabold mb-1">🎉 Correct! "${fullCorrect}"</div>
+        <div class="text-teal-800"><b>Rule:</b> ${item.rule}</div>
+      </div>`;
+  } else if (spotStep === 1) {
+    document.getElementById('spotFeedback').innerHTML = '';
+  }
+}
+
+function tapSpotToken(ti) {
+  if (spotStep !== 1) return;
+  const item = spotList[spotIdx];
+  if (ti === item.wrongIdx) {
+    spotStep = 2;
+    document.getElementById('spotFeedback').innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">👏 Nice eyes! "${item.tokens[ti]}" is the mistake. Now pick the right fix above!</div>`;
+    renderSpotSentence();
+  } else {
+    document.getElementById('spotFeedback').innerHTML = `<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-sm font-semibold">Good try! <b>"${item.tokens[ti]}"</b> is fine. Keep looking—or tap <b>💡 Hint</b>!</div>`;
+  }
+}
+
+function pickSpotFix(choice) {
+  const item = spotList[spotIdx];
+  if (choice === item.fix) {
+    spotStep = 3;
+    if (!state.spotSolved.includes(item.id)) {
+      state.spotSolved.push(item.id);
+      saveState();
+    }
+    renderSpotSentence();
+  } else {
+    document.getElementById('spotFeedback').innerHTML = `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-bold">Not quite! "${choice}" doesn't fit here. Try another option!</div>`;
+  }
+}
+
+function showSpotHint() {
+  const item = spotList[spotIdx];
+  document.getElementById('spotFeedback').innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-semibold">💡 <b>Hint:</b> ${item.hint}</div>`;
+}
+function revealSpotAnswer() {
+  const item = spotList[spotIdx];
+  spotStep = 3;
+  if (!state.spotSolved.includes(item.id)) { state.spotSolved.push(item.id); saveState(); }
+  renderSpotSentence();
+}
+function speakSpotCorrect() {
+  const item = spotList[spotIdx];
+  const full = item.tokens.map((t, i) => i === item.wrongIdx ? item.fix : t).join(' ');
+  speakText(full);
+}
+function nextSpot() { spotIdx = (spotIdx + 1) % spotList.length; loadSpotItem(); }
+function prevSpot() { spotIdx = (spotIdx - 1 + spotList.length) % spotList.length; loadSpotItem(); }
+
+// --- TAB B: SHORT TEXT DETECTIVE (3 MINI-PARAGRAPHS) ---
+const TEXT_DETECTIVES = [
+  {
+    id: 0, title: "Text 1: Sam's Saturday Email (Unit 7)",
+    segments: [
+      {t:"Hi Michael! "}, {t:"Who", err:0, fix:"How", rule:"Use 'How are you?' to ask about someone's health/day."},
+      {t:" are you? I'm really happy because it's Saturday. I'm in a café with Marco. You know "},
+      {t:"he", err:1, fix:"him", rule:"After the verb 'know', use the object pronoun 'him'."},
+      {t:" from our English class! The coffee is delicious, and I love "},
+      {t:"them.", err:2, fix:"it.", rule:"'Coffee' is singular/uncountable, so use 'it'."},
+      {t:" Please write to "}, {t:"I", err:3, fix:"me", rule:"After 'to', use the object pronoun 'me'."},
+      {t:" soon! — Sam"}
+    ]
+  },
+  {
+    id: 1, title: "Text 2: Robert's Living Room (Unit 8)",
+    segments: [
+      {t:"My living room isn't very big, "}, {t:"and", err:0, fix:"but", rule:"Use 'but' to show contrast (not big, but great)."},
+      {t:" I think it's great. There's an old sofa, and "}, {t:"there's", err:1, fix:"there are", rule:"Use 'there are' before plural 'two armchairs'."},
+      {t:" two armchairs. My laptop is on the desk, and the lamp is "}, {t:"next", err:2, fix:"next to", rule:"'Next to' is always two words."},
+      {t:" the sofa. There "}, {t:"isn't", err:3, fix:"aren't", rule:"Use 'aren't' before plural 'any photographs'."},
+      {t:" any photographs on the walls, only posters!"}
+    ]
+  },
+  {
+    id: 2, title: "Text 3: Yesterday's Story (Unit 9)",
+    segments: [
+      {t:"Yesterday morning I "}, {t:"go", err:0, fix:"went", rule:"Past Simple of 'go' is 'went'."},
+      {t:" to London with my brother. We "}, {t:"was", err:1, fix:"were", rule:"'We' always takes 'were' in the past."},
+      {t:" very excited! I "}, {t:"buyed", err:2, fix:"bought", rule:"Past Simple of 'buy' is 'bought'."},
+      {t:" a lovely new jacket. Then we "}, {t:"did", err:3, fix:"had", rule:"We say 'have lunch' → Past Simple: 'had lunch'."},
+      {t:" lunch at a nice café and went home early."}
+    ]
+  }
+];
+let currentTD = 0;
+
+function selectTextDetective(idx) {
+  currentTD = idx;
+  document.querySelectorAll('#textDetectiveTabs .td-pill').forEach(p => {
+    const active = Number(p.dataset.t) === idx;
+    p.className = 'td-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ' +
+      (active ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-navy border-stone-300 hover:bg-stone-100');
+  });
+  renderTextDetective();
+}
+
+function renderTextDetective() {
+  const td = TEXT_DETECTIVES[currentTD];
+  const found = state.textFound[currentTD] || [];
+  let segHtml = '';
+  td.segments.forEach((seg, si) => {
+    if (seg.err !== undefined) {
+      if (found.includes(seg.err)) {
+        segHtml += `<span class="inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 rounded-lg bg-teal-100 border border-teal-400 text-teal-900 font-extrabold"><span class="line-through text-rose-500 font-semibold">${seg.t}</span> → ${seg.fix}</span>`;
+      } else {
+        segHtml += `<button onclick="tapTextSeg(${si})" class="px-1.5 py-0.5 mx-0.5 rounded-lg hover:bg-amber-100 underline decoration-dotted decoration-slate-300 font-bold text-navy transition cursor-pointer">${seg.t}</button>`;
+      }
+    } else {
+      // Split normal text into clickable words so mistakes aren't visually given away
+      const words = seg.t.split(/(\s+)/);
+      segHtml += words.map(w => w.trim() === '' ? w : `<span onclick="nudgeTextWord('${w.replace(/'/g,"\\'")}')" class="hover:bg-stone-200/70 rounded px-0.5 cursor-pointer">${w}</span>`).join('');
+    }
+  });
+
+  const expCards = td.segments.filter(s => s.err !== undefined && found.includes(s.err)).map(s => `
+    <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-sm">
+      <span class="font-extrabold text-rose-600 line-through">${s.t}</span> → <span class="font-extrabold text-teal-800">${s.fix}</span>: <span class="text-slate-700">${s.rule}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('textDetectiveContainer').innerHTML = `
+    <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg font-extrabold text-navy">${td.title}</h2>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${found.length === 4 ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">Found: ${found.length} / 4 mistakes</span>
+      </div>
+      <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 text-base sm:text-lg leading-loose text-navy mb-4">${segHtml}</div>
+      <div id="tdNudge" class="mb-4"></div>
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button onclick="hintTextDetective()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm">💡 Hint</button>
+        <button onclick="showAllTextMistakes()" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm">👁️ Show All Mistakes</button>
+      </div>
+      ${expCards ? `<div class="space-y-2"><div class="text-xs font-extrabold uppercase text-slate-400">Explanations Found:</div>${expCards}</div>` : ''}
+    </div>
+  `;
+}
+
+function tapTextSeg(si) {
+  const seg = TEXT_DETECTIVES[currentTD].segments[si];
+  if (!state.textFound[currentTD]) state.textFound[currentTD] = [];
+  if (!state.textFound[currentTD].includes(seg.err)) {
+    state.textFound[currentTD].push(seg.err);
+    saveState();
+    renderTextDetective();
+  }
+}
+function nudgeTextWord(w) {
+  const el = document.getElementById('tdNudge');
+  if (el) el.innerHTML = `<div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-semibold">Good try! "${w}" is correct. Keep scanning for verbs, pronouns, or linking words!</div>`;
+}
+function hintTextDetective() {
+  const td = TEXT_DETECTIVES[currentTD];
+  const found = state.textFound[currentTD] || [];
+  const next = td.segments.find(s => s.err !== undefined && !found.includes(s.err));
+  const el = document.getElementById('tdNudge');
+  if (!next) {
+    el.innerHTML = `<div class="p-2.5 rounded-xl bg-teal-50 text-teal-800 text-sm font-bold">🎉 You already found all 4 mistakes in this text!</div>`;
+  } else {
+    el.innerHTML = `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-semibold">💡 <b>Hint:</b> Look for the word <b>"${next.t}"</b> — ${next.rule}</div>`;
+  }
+}
+function showAllTextMistakes() {
+  state.textFound[currentTD] = [0,1,2,3];
+  saveState();
+  renderTextDetective();
+}
+
+// ======================== 8. MISTAKE CLINIC ========================
+const TRAPS = [
+  ["I don't drink milk. I don't like.", "I don't drink milk. I don't like it.", "Always put an object ('it' / 'them') after 'like'."],
+  ["Our teacher gives we homework.", "Our teacher gives us homework.", "After a verb, use Object Pronouns (me, him, her, us, them)."],
+  ["How many does a coffee cost?", "How much does a coffee cost?", "Use 'How much' for prices and money."],
+  ["Is a sofa in the living room?", "Is there a sofa in the living room?", "Never forget 'there' in 'Is there...?' questions."],
+  ["Are there a poster on the wall?", "Are there any posters on the wall?", "Use 'Are there any' + plural noun (-s)."],
+  ["The lamp is next the bed.", "The lamp is next to the bed.", "'Next to' is always two words."],
+  ["My keys are on the drawer.", "My keys are in the drawer.", "Inside a drawer or bag uses 'in'."],
+  ["He born in 1995.", "He was born in 1995.", "Always use 'was' or 'were' before 'born'."],
+  ["They was very happy.", "They were very happy.", "You / we / they always take 'were'."],
+  ["I buyed a phone and goed home.", "I bought a phone and went home.", "Buy → bought, Go → went (irregular verbs)."],
+  ["I always make my homework.", "I always do my homework.", "We say 'do homework', 'do housework', 'do exercise'."],
+  ["My birthday is in Monday.", "My birthday is on Monday.", "Use 'on' for days and dates; 'in' for months and years."]
+];
+function renderClinic() {
+  document.getElementById('trapsGrid').innerHTML = TRAPS.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+      <div class="text-xs font-extrabold text-slate-400">TRAP #${i + 1}</div>
+      <div class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold text-sm">❌ ${t[0]}</div>
+      <div class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 font-bold text-sm">✅ ${t[1]}</div>
+      <div class="text-xs text-slate-600">💡 ${t[2]}</div>
+    </div>
+  `).join('');
+}
+
+// ======================== 9. FINAL TIMED TEST (60 MINS / 50 MARKS) ========================
+const TEST_P1 = [
+  [7,"___ is your favourite football player?",["Where","Who","When","Why"],1,"Use 'Who' for a person."],
+  [7,"My sister loves chocolate. She eats ___ every day.",["him","her","it","them"],2,"'Chocolate' is singular/uncountable → 'it'."],
+  [7,"'Look at ___ coat over there! The green one.'",["this","that","it","me"],1,"Use 'that' for something far away."],
+  [7,"'Can I ___ a return ticket to Manchester, please?'",["have","do","make","try"],0,"We say 'Can I have a ticket, please?'"],
+  [7,"Thank you ___ my birthday present!",["to","of","for","with"],2,"We always say 'Thank you for...'"],
+  [8,"___ a big park near my house.",["There are","There's","Are there","Is"],1,"'A big park' is singular → 'There's'."],
+  [8,"Are there ___ cafés in your street?",["a","some","any","much"],2,"Use 'any' in plural questions."],
+  [8,"The cat is sleeping ___ the table (on the floor below).",["in","on","under","next"],2,"Below a table is 'under'."],
+  [8,"I live near my office, ___ I walk to work.",["because","but","so","and"],2,"Walking to work is the result → 'so'."],
+  [8,"Go past the post office. The bank is ___ the left.",["in","at","on","to"],2,"We say 'on the left' / 'on the right'."],
+  [9,"When ___ your grandparents born?",["was","were","are","did"],1,"'Grandparents' is plural → 'were'."],
+  [9,"Last night I ___ a great film on television.",["see","seed","saw","say"],2,"Past Simple of 'see' is 'saw'."],
+  [9,"Yesterday morning I ___ breakfast at 7.30.",["did","went","had","made"],2,"We say 'have breakfast' → past 'had'."],
+  [9,"How do we say the year 1973?",["nineteen seventy-three","nineteen thirty-seven","nine seventy-three","nineteen seventeen"],0,"19 = nineteen, 73 = seventy-three."],
+  [9,"My brother was born ___ the fifth of May.",["in","on","at","to"],1,"Use 'on' before a specific date."]
+];
+const TEST_P2 = [
+  {q:"'___ is my new phone.' (holding it in your hand) [this / that]", ans:["this"], tip:"Use 'this' for something in your hand."},
+  {q:"I like John and Sara. I often visit ___ on Fridays. [they / them]", ans:["them"], tip:"After a verb, use the object pronoun 'them'."},
+  {q:"___ aren't any chairs in the kitchen. [There / They]", ans:["there"], tip:"Use 'There aren't any...' for plural negatives."},
+  {q:"The clock is ___ the lamp. (beside it) [in / on / next to]", ans:["next to"], tip:"Beside something is 'next to'."},
+  {q:"I need a bigger car ___ I have three children now. [so / because]", ans:["because"], tip:"'Because' gives the reason."},
+  {q:"My mother ___ born in 1965. [was / were]", ans:["was"], tip:"'My mother' (she) takes 'was'."},
+  {q:"Yesterday I ___ a new jacket in town. [past of buy]", ans:["bought"], tip:"Past Simple of 'buy' is 'bought'."},
+  {q:"Last weekend we ___ on holiday to Dubai. [past of go]", ans:["went"], tip:"Past Simple of 'go' is 'went'."},
+  {q:"I ___ my homework after dinner yesterday. [past of do]", ans:["did"], tip:"Past Simple of 'do' is 'did'."},
+  {q:"My English class starts ___ nine o'clock. [in / on / at]", ans:["at"], tip:"Use 'at' before clock times."}
+];
+const TEST_P3_A = [
+  {l:"1. How do you come to school?", r:"By bus."},
+  {l:"2. What time do lessons start?", r:"At nine o'clock."},
+  {l:"3. Where do you post a parcel?", r:"At a post office."},
+  {l:"4. Where do we keep milk cold?", r:"In the fridge."},
+  {l:"5. Where do you buy aspirin?", r:"At a chemist's."}
+];
+const TEST_P3_B = [
+  {l:"6. Past of 'give'", r:"gave"},
+  {l:"7. Past of 'take'", r:"took"},
+  {l:"8. Past of 'find'", r:"found"},
+  {l:"9. Shakespeare's job", r:"writer"},
+  {l:"10. Florence Nightingale's job", r:"nurse"}
+];
+const TEST_P4 = [
+  {w:["What","do","you","do","at","the","weekend?"]},
+  {w:["There","are","two","lamps","in","my","room."]},
+  {w:["My","keys","are","in","the","drawer."]},
+  {w:["Where","was","your","father","born?"]},
+  {w:["Yesterday","I","went","shopping","with","my","friend."]}
+];
+const TEST_P5_PASSAGE = "Hi! My name is Tariq. I live in a small, comfortable flat near the city centre. There's a living room, a kitchen, a bathroom, and one bedroom. There isn't a garden, but there's a nice balcony. Last summer I went on holiday to Vancouver with my brother. The weather was warm and sunny, and we saw Stanley Park! Yesterday was my birthday—I was born on the tenth of April, 1998. My friends gave me a lovely watch, and we had delicious pizza at a café.";
+const TEST_P5 = [
+  {q:"Tariq lives in a big house with a garden.", ans:false, tip:"He lives in a small flat and there isn't a garden."},
+  {q:"Tariq's flat has one bedroom and a balcony.", ans:true, tip:"Yes, he has one bedroom and a nice balcony."},
+  {q:"Last summer Tariq went to Vancouver with his brother.", ans:true, tip:"Yes, he went to Vancouver with his brother."},
+  {q:"The weather in Vancouver was cold and wet when Tariq visited.", ans:false, tip:"The passage says the weather was warm and sunny."},
+  {q:"Tariq was born on the 10th of April, 1998.", ans:true, tip:"Yes, 'I was born on the tenth of April, 1998.'"},
+  {q:"Yesterday Tariq's friends gave him a watch.", ans:true, tip:"Yes, 'My friends gave me a lovely watch.'"},
+  {q:"Grammar Check: 'How much is that coat?' is a correct question.", ans:true, tip:"Yes! 'How much' asks about price."},
+  {q:"Grammar Check: 'There isn't any posters on the wall.' is correct.", ans:false, tip:"False! Plural uses 'There aren't any posters.'"},
+  {q:"Grammar Check: The Past Simple of 'make' is 'made'.", ans:true, tip:"Yes! make → made."},
+  {q:"Grammar Check: We say 'I was born on 1998.'", ans:false, tip:"False! Years use 'in' (in 1998)."}
+];
+
+let testTimerInt = null, testSecondsLeft = 3600, testStartTime = null;
+let testAns = {}, testP4Banks = [];
+
+function startTimedTest() {
+  testSecondsLeft = 3600;
+  testStartTime = Date.now();
+  testAns = { p1:{}, p2:{}, p3a:{}, p3b:{}, p4:{0:[],1:[],2:[],3:[],4:[]}, p5:{} };
+  testP4Banks = TEST_P4.map(s => {
+    const arr = [...s.w].sort(() => Math.random() - 0.5);
+    if (arr.join(' ') === s.w.join(' ')) [arr[0], arr[1]] = [arr[1], arr[0]];
+    return arr;
+  });
+  document.getElementById('testIntro').classList.add('hidden');
+  document.getElementById('testResults').classList.add('hidden');
+  document.getElementById('testActive').classList.remove('hidden');
+  document.getElementById('testWarningBanner').classList.add('hidden');
+  renderTestBody();
+  updateTestCount();
+  clearInterval(testTimerInt);
+  updateTimerUI();
+  testTimerInt = setInterval(() => {
+    testSecondsLeft--;
+    updateTimerUI();
+    if (testSecondsLeft <= 0) { clearInterval(testTimerInt); gradeAndShowTest(); }
+  }, 1000);
+}
+function updateTimerUI() {
+  const m = Math.floor(testSecondsLeft / 60), s = testSecondsLeft % 60;
+  const el = document.getElementById('testTimer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'text-lg font-extrabold tabular-nums px-3 py-1 rounded-full ' +
+    (testSecondsLeft < 180 ? 'bg-rose-500 text-white animate-pulse' : testSecondsLeft < 600 ? 'bg-amber-500 text-white' : 'bg-white/15 text-white');
+}
+function scrollToPart(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+function renderTestBody() {
+  const opts3A = [...TEST_P3_A.map(x => x.r)].sort(() => Math.random() - 0.5);
+  const opts3B = [...TEST_P3_B.map(x => x.r)].sort(() => Math.random() - 0.5);
+  let html = '';
+
+  // Part 1
+  html += `<div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm" id="tp1"><h2 class="text-lg font-extrabold text-navy mb-4">Part 1: MCQs (15 Marks)</h2><div class="space-y-4">`;
+  TEST_P1.forEach((q, i) => {
+    html += `<div id="qbox-p1-${i}" class="p-3 rounded-xl border border-stone-100">
+      <div class="font-bold text-sm sm:text-base text-navy mb-2.5">${i + 1}. ${q[1]}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q[2].map((o, oi) => `<button id="tp1-${i}-${oi}" onclick="pickTP1(${i},${oi})" class="text-left p-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-indigo-400 font-semibold text-sm transition">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  // Part 2
+  html += `<div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm" id="tp2"><h2 class="text-lg font-extrabold text-navy mb-4">Part 2: Fill in the Gaps (10 Marks)</h2><div class="space-y-3">`;
+  TEST_P2.forEach((item, i) => {
+    html += `<div id="qbox-p2-${i}" class="p-3 rounded-xl border border-stone-100">
+      <div class="font-bold text-sm text-navy mb-1.5">${i + 1}. ${item.q}</div>
+      <input type="text" placeholder="Type answer..." oninput="testAns.p2[${i}]=this.value; updateTestCount()" class="w-full max-w-xs px-3.5 py-2 rounded-xl border-2 border-stone-200 focus:border-indigo-500 outline-none text-sm font-semibold">
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  // Part 3
+  html += `<div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm" id="tp3"><h2 class="text-lg font-extrabold text-navy mb-4">Part 3: Match (10 Marks)</h2><div class="space-y-2.5">`;
+  TEST_P3_A.forEach((item, i) => {
+    html += `<div id="qbox-p3a-${i}" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200">
+      <span class="font-bold text-sm text-navy">${item.l}</span>
+      <select onchange="testAns.p3a[${i}]=this.value; updateTestCount()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold w-full sm:w-56">
+        <option value="">-- Choose match --</option>${opts3A.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>
+    </div>`;
+  });
+  TEST_P3_B.forEach((item, i) => {
+    html += `<div id="qbox-p3b-${i}" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200">
+      <span class="font-bold text-sm text-navy">${item.l}</span>
+      <select onchange="testAns.p3b[${i}]=this.value; updateTestCount()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold w-full sm:w-56">
+        <option value="">-- Choose match --</option>${opts3B.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  // Part 4
+  html += `<div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm" id="tp4"><h2 class="text-lg font-extrabold text-navy mb-4">Part 4: Form Sentences (5 Marks)</h2><div class="space-y-5">`;
+  TEST_P4.forEach((s, i) => {
+    html += `<div id="qbox-p4-${i}" class="p-3 rounded-xl border border-stone-100">
+      <div class="font-bold text-sm text-navy mb-2">Sentence ${i + 1}:</div>
+      <div id="tp4-az-${i}" class="min-h-[54px] p-2.5 rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 flex flex-wrap gap-1.5 items-center mb-2.5"></div>
+      <div id="tp4-wb-${i}" class="flex flex-wrap gap-1.5 mb-2"></div>
+      <button onclick="clearTP4(${i})" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-navy">↺ Clear</button>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  // Part 5
+  html += `<div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm" id="tp5"><h2 class="text-lg font-extrabold text-navy mb-3">Part 5: True or False (10 Marks)</h2>
+    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-sm leading-relaxed text-navy mb-4"><b>Read the text:</b><br>${TEST_P5_PASSAGE}</div>
+    <div class="space-y-2.5">`;
+  TEST_P5.forEach((item, i) => {
+    html += `<div id="qbox-p5-${i}" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-stone-100">
+      <span class="font-bold text-sm text-navy flex-1 min-w-[200px]">${i + 1}. ${item.q}</span>
+      <div class="flex gap-2">
+        <button id="tp5-${i}-true" onclick="pickTP5(${i},true)" class="px-4 py-1.5 rounded-xl border-2 border-stone-200 bg-white font-bold text-xs sm:text-sm">True</button>
+        <button id="tp5-${i}-false" onclick="pickTP5(${i},false)" class="px-4 py-1.5 rounded-xl border-2 border-stone-200 bg-white font-bold text-xs sm:text-sm">False</button>
+      </div>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  document.getElementById('testBody').innerHTML = html;
+  for (let i = 0; i < TEST_P4.length; i++) renderTP4(i);
+}
+
+function pickTP1(i, oi) {
+  testAns.p1[i] = oi;
+  for (let k = 0; k < 4; k++) {
+    const el = document.getElementById(`tp1-${i}-${k}`);
+    el.className = 'text-left p-2.5 rounded-xl border-2 font-semibold text-sm transition ' +
+      (k === oi ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'border-stone-200 bg-white hover:border-indigo-400');
+  }
+  updateTestCount();
+}
+function renderTP4(i) {
+  const bank = testP4Banks[i], placed = testAns.p4[i];
+  document.getElementById(`tp4-az-${i}`).innerHTML = placed.length === 0
+    ? '<span class="text-slate-400 text-xs">Tap words below...</span>'
+    : placed.map((bi, pi) => `<button onclick="remTP4(${i},${pi})" class="px-3 py-1.5 rounded-lg bg-navy text-white font-bold text-xs sm:text-sm">${bank[bi]}</button>`).join('');
+  document.getElementById(`tp4-wb-${i}`).innerHTML = bank.map((w, bi) =>
+    `<button onclick="addTP4(${i},${bi})" ${placed.includes(bi)?'disabled':''} class="px-3 py-1.5 rounded-lg border font-bold text-xs sm:text-sm ${placed.includes(bi)?'opacity-30 bg-stone-100':'bg-white border-indigo-200 hover:bg-indigo-50'}">${w}</button>`
+  ).join('');
+}
+function addTP4(i, bi) { testAns.p4[i].push(bi); renderTP4(i); updateTestCount(); }
+function remTP4(i, pi) { testAns.p4[i].splice(pi, 1); renderTP4(i); updateTestCount(); }
+function clearTP4(i) { testAns.p4[i] = []; renderTP4(i); updateTestCount(); }
+function pickTP5(i, val) {
+  testAns.p5[i] = val;
+  document.getElementById(`tp5-${i}-true`).className = 'px-4 py-1.5 rounded-xl border-2 font-bold text-xs sm:text-sm ' + (val === true ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'border-stone-200 bg-white');
+  document.getElementById(`tp5-${i}-false`).className = 'px-4 py-1.5 rounded-xl border-2 font-bold text-xs sm:text-sm ' + (val === false ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'border-stone-200 bg-white');
+  updateTestCount();
+}
+
+function getUnansweredBoxes() {
+  const missing = [];
+  TEST_P1.forEach((_, i) => { if (testAns.p1[i] === undefined) missing.push(`qbox-p1-${i}`); });
+  TEST_P2.forEach((_, i) => { if (!testAns.p2[i] || testAns.p2[i].trim() === '') missing.push(`qbox-p2-${i}`); });
+  TEST_P3_A.forEach((_, i) => { if (!testAns.p3a[i]) missing.push(`qbox-p3a-${i}`); });
+  TEST_P3_B.forEach((_, i) => { if (!testAns.p3b[i]) missing.push(`qbox-p3b-${i}`); });
+  TEST_P4.forEach((_, i) => { if (testAns.p4[i].length === 0) missing.push(`qbox-p4-${i}`); });
+  TEST_P5.forEach((_, i) => { if (testAns.p5[i] === undefined) missing.push(`qbox-p5-${i}`); });
+  return missing;
+}
+function updateTestCount() {
+  const done = 50 - getUnansweredBoxes().length;
+  document.getElementById('testAnsweredCount').textContent = `Answered: ${done} / 50`;
+}
+function requestSubmitTest() {
+  const missing = getUnansweredBoxes();
+  document.querySelectorAll('[id^="qbox-"]').forEach(el => el.classList.remove('ring-2', 'ring-rose-400', 'bg-rose-50/40'));
+  if (missing.length > 0) {
+    missing.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('ring-2', 'ring-rose-400', 'bg-rose-50/40'); });
+    const warn = document.getElementById('testWarningBanner');
+    warn.textContent = `⚠️ Please finish all 50 questions before submitting! You still have ${missing.length} unanswered question(s) highlighted in red.`;
+    warn.classList.remove('hidden');
+    const first = document.getElementById(missing[0]);
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  openModal('Submit Final Test?', 'You have answered all 50 questions! Ready to see your score and full answer review?', 'Submit & See Results', () => {
+    clearInterval(testTimerInt);
+    gradeAndShowTest();
+  });
+}
+
+function gradeAndShowTest() {
+  let s1=0, s2=0, s3=0, s4=0, s5=0, rev = '';
+  rev += `<h3 class="font-extrabold text-navy mt-4 mb-2">Part 1: MCQs</h3>`;
+  TEST_P1.forEach((q, i) => {
+    const u = testAns.p1[i], ok = u === q[3]; if (ok) s1++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} P1 #${i+1}:</b> ${q[1]}<br>Your answer: <b>${u!==undefined?q[2][u]:'None'}</b> | Correct: <b>${q[2][q[3]]}</b> — ${q[4]}</div>`;
+  });
+  rev += `<h3 class="font-extrabold text-navy mt-4 mb-2">Part 2: Fill in the Gaps</h3>`;
+  TEST_P2.forEach((item, i) => {
+    const raw = (testAns.p2[i]||'').trim().toLowerCase().replace(/\s+/g,' ');
+    const ok = item.ans.includes(raw); if (ok) s2++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} P2 #${i+1}:</b> ${item.q}<br>Your answer: <b>${testAns.p2[i]||'None'}</b> | Correct: <b>${item.ans[0]}</b> — ${item.tip}</div>`;
+  });
+  rev += `<h3 class="font-extrabold text-navy mt-4 mb-2">Part 3: Match</h3>`;
+  TEST_P3_A.forEach((item, i) => {
+    const u = testAns.p3a[i]||'', ok = u === item.r; if (ok) s3++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} ${item.l}</b> → Yours: <b>${u||'None'}</b> | Correct: <b>${item.r}</b></div>`;
+  });
+  TEST_P3_B.forEach((item, i) => {
+    const u = testAns.p3b[i]||'', ok = u === item.r; if (ok) s3++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} ${item.l}</b> → Yours: <b>${u||'None'}</b> | Correct: <b>${item.r}</b></div>`;
+  });
+  rev += `<h3 class="font-extrabold text-navy mt-4 mb-2">Part 4: Form Sentences</h3>`;
+  TEST_P4.forEach((s, i) => {
+    const target = s.w.join(' '), u = testAns.p4[i].map(bi => testP4Banks[i][bi]).join(' ');
+    const ok = u === target; if (ok) s4++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} Sentence #${i+1}:</b> Yours: <b>${u||'None'}</b> | Correct: <b>${target}</b></div>`;
+  });
+  rev += `<h3 class="font-extrabold text-navy mt-4 mb-2">Part 5: True or False</h3>`;
+  TEST_P5.forEach((item, i) => {
+    const u = testAns.p5[i], ok = u === item.ans; if (ok) s5++;
+    rev += `<div class="p-3 rounded-xl text-xs sm:text-sm mb-2 ${ok?'bg-teal-50 text-teal-900':'bg-rose-50 text-rose-900'}"><b>${ok?'✅':'❌'} P5 #${i+1}:</b> ${item.q}<br>Yours: <b>${u===undefined?'None':u?'True':'False'}</b> | Correct: <b>${item.ans?'True':'False'}</b> — ${item.tip}</div>`;
+  });
+
+  const total = s1 + s2 + s3 + s4 + s5, pct = Math.round((total / 50) * 100);
+  const passed = total >= 30;
+  const elapsed = Math.max(1, Math.round((Date.now() - testStartTime) / 1000));
+  if (state.bestTestScore === null || total > state.bestTestScore) { state.bestTestScore = total; saveState(); }
+
+  const bar = (lbl, sc, max) => `<div class="mb-2.5"><div class="flex justify-between text-xs font-bold mb-1"><span>${lbl}</span><span>${sc} / ${max}</span></div><div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-teal-500" style="width:${Math.round((sc/max)*100)}%"></div></div></div>`;
+
+  document.getElementById('testActive').classList.add('hidden');
+  const res = document.getElementById('testResults');
+  res.classList.remove('hidden');
+  res.innerHTML = `
+    <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+      <div class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 ${passed ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">
+        ${passed ? '🎉 PASS! Great Work!' : '💪 Keep Practising — You Can Pass Next Time!'}
+      </div>
+      <div class="text-4xl font-extrabold text-navy mb-1">${total} / 50 (${pct}%)</div>
+      <div class="text-xs text-slate-500 font-semibold mb-6">Time Taken: ${Math.floor(elapsed/60)}m ${elapsed%60}s • Pass Mark: 30 / 50 (60%)</div>
+      <div class="max-w-md mx-auto text-left mb-6">
+        ${bar('Part 1: MCQs', s1, 15)}
+        ${bar('Part 2: Fill in the Gaps', s2, 10)}
+        ${bar('Part 3: Match', s3, 10)}
+        ${bar('Part 4: Form Sentences', s4, 5)}
+        ${bar('Part 5: True or False', s5, 10)}
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="document.getElementById('fullTestRev').classList.toggle('hidden')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">📝 Review All 50 Answers</button>
+        <button onclick="startTimedTest()" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-navy font-bold text-sm">↺ Retake Test</button>
+      </div>
+    </div>
+    <div id="fullTestRev" class="hidden bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">${rev}</div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ======================== INIT ========================
+loadState();
+switchTab('dashboard');
+renderDailyChecklist();
+updateDashboardStats();
+showGuideUnit(7);
+filterFC('all');
+setMCQFilter('all');
+filterSentences('all');
+initMatchRound(0);
+filterSpot('all');
+selectTextDetective(0);
+renderClinic();
+</script>
+</body>
+</html>
